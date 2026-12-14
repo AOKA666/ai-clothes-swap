@@ -1,0 +1,13 @@
+{
+  "name": "ai-clothes-swap-pipeline-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node test/check-static.mjs",
+    "test:browser": "node test/browser-states.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.1.0"
+  }
+}

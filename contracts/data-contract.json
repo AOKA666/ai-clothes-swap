@@ -1,0 +1,149 @@
+{
+  "contract": "ai-clothes-swap-data-contract",
+  "status": "pipeline_contract_for_local_implementation",
+  "research": "C_WATCH / NO_CLEAN_NEW_WORD_TODAY",
+  "not": [
+    "BUILD_NOW",
+    "launch authorization",
+    "payments authorization"
+  ],
+  "payments_enabled": false,
+  "consent": {
+    "required": true,
+    "default_checked": false
+  },
+  "generation": {
+    "configured": false,
+    "secret_names_only": [
+      "IMAGE_GEN_API_KEY",
+      "IMAGE_GEN_PROVIDER",
+      "IMAGE_GEN_BASE_URL"
+    ],
+    "provider": null,
+    "provider_status": "pending",
+    "on_missing_key": "generation_not_configured",
+    "must_not_fake_result": true
+  },
+  "upload": {
+    "fields": [
+      "person_image",
+      "outfit_image",
+      "consent"
+    ],
+    "allowed_mime": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "max_bytes": null,
+    "max_bytes_status": "pending",
+    "max_dimension": null,
+    "max_dimension_status": "pending"
+  },
+  "retention": {
+    "expires_at": null,
+    "policy": "keep only as long as needed to process and deliver, then delete",
+    "duration_days": null,
+    "duration_status": "pending"
+  },
+  "quota": {
+    "limited": true,
+    "quota_limit": null,
+    "quota_limit_status": "pending",
+    "quota_window": null,
+    "quota_window_status": "pending",
+    "public_number_forbidden_until_set": true,
+    "when_limit_unset": "do not invent a public quota number; do not claim unlimited",
+    "payments_closed_ui": "quota_reached shows frozen limit message only, no purchase"
+  },
+  "objects": {
+    "SwapJob": {
+      "job_id": "string",
+      "person_image": "file",
+      "outfit_image": "file",
+      "consent": "boolean",
+      "status": [
+        "queued",
+        "processing",
+        "succeeded",
+        "failed",
+        "unavailable"
+      ],
+      "result_key": "string|null",
+      "result_url": "string|null",
+      "error_code": "string|null",
+      "created_at": "datetime",
+      "expires_at": "datetime|null"
+    },
+    "VisitorQuota": {
+      "visitor_key": "string",
+      "used": "integer",
+      "window": "string|null",
+      "quota_limit": "integer|null"
+    }
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/swap",
+      "request": "multipart/form-data: person_image, outfit_image, consent",
+      "success": {
+        "job_id": "string",
+        "status": "succeeded",
+        "result_url": "string"
+      },
+      "failure": {
+        "status": [
+          "failed",
+          "unavailable"
+        ],
+        "error_code": "string",
+        "message": "string"
+      },
+      "robots": "noindex"
+    },
+    {
+      "method": "GET",
+      "path": "/api/swap/:job_id",
+      "response": {
+        "job_id": "string",
+        "status": "string",
+        "result_url": "string|null",
+        "error_code": "string|null"
+      },
+      "optional_if_sync": true,
+      "robots": "noindex"
+    },
+    {
+      "method": "GET",
+      "path": "/api/results/:id",
+      "response": "result image bytes",
+      "listable": false,
+      "robots": "noindex"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "response": {
+        "generation_configured": "boolean"
+      },
+      "robots": "noindex"
+    }
+  ],
+  "error_codes": {
+    "missing_person_image": "error_input",
+    "missing_outfit_image": "error_input",
+    "unsupported_format": "error_input",
+    "file_too_large": "error_input",
+    "consent_required": "consent_required",
+    "quota_reached": "quota_reached",
+    "generation_failed": "error_generation",
+    "generation_timeout": "error_generation",
+    "generation_not_configured": "service_unavailable",
+    "content_rejected": "content_rejected"
+  },
+  "seed": [],
+  "fixtures": {
+    "note": "No result image fixtures. Do not use sample photos as generated results."
+  }
+}

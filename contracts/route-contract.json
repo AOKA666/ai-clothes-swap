@@ -1,0 +1,83 @@
+{
+  "contract": "ai-clothes-swap-route-contract",
+  "status": "pipeline_contract_for_local_implementation",
+  "domain": null,
+  "canonical": "relative only until domain is confirmed",
+  "research": "C_WATCH / NO_CLEAN_NEW_WORD_TODAY",
+  "pages": [
+    {
+      "path": "/",
+      "index": true,
+      "required": true,
+      "purpose": "tool and sole primary SEO page"
+    },
+    {
+      "path": "/privacy",
+      "index": true,
+      "required": true
+    },
+    {
+      "path": "/terms",
+      "index": true,
+      "required": true
+    },
+    {
+      "path": "/terms#acceptable-use",
+      "index": true,
+      "required": true,
+      "note": "appendix on /terms"
+    },
+    {
+      "path": "unmatched",
+      "http": 404,
+      "index": false,
+      "required": true
+    }
+  ],
+  "not_built_now": [
+    "/cookies",
+    "/refund",
+    "/contact"
+  ],
+  "api": [
+    {
+      "path": "/api/swap",
+      "method": "POST",
+      "index": false
+    },
+    {
+      "path": "/api/swap/:job_id",
+      "method": "GET",
+      "index": false
+    },
+    {
+      "path": "/api/results/:id",
+      "method": "GET",
+      "index": false
+    },
+    {
+      "path": "/api/health",
+      "method": "GET",
+      "index": false
+    }
+  ],
+  "forbidden_pages": [
+    "clothes-swap-ai",
+    "ai-outfit-swap",
+    "ai-clothes-changer",
+    "ai-clothing-swap",
+    "virtual-try-on",
+    "clothes-swap",
+    "face-swap",
+    "ai-face-swap",
+    "adult",
+    "undress",
+    "video clothes swap",
+    "checkout",
+    "payment"
+  ],
+  "footer_links": [
+    "/privacy",
+    "/terms"
+  ]
+}

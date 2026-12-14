@@ -1,0 +1,13 @@
+{
+  "name": "ai-clothes-swap-pipeline-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "build": "wrangler deploy --dry-run --outdir dist-dryrun",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "wrangler": "^4.166.0"
+  }
+}

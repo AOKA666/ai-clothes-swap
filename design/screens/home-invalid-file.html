@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Clothes Swap: Swap the Outfit in a Photo</title>
+<meta name="description" content="Use this AI clothes swap tool to upload a person photo and an outfit photo, then generate one image with the outfit changed. Adults 18+ only.">
+<link rel="stylesheet" href="styles.css">
+<!-- 06 design draft (typographic HTML). Not production code. JSON-LD: copy verbatim from copy/faq-schema.md in engineering. -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="home-empty.html"><svg class="mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect x="1" y="1" width="24" height="24" rx="4" fill="none" stroke="#1C1D1B" stroke-width="1.5"/><rect x="5.5" y="5.5" width="6.5" height="15" rx="1" fill="#1C1D1B"/><rect x="14" y="5.5" width="6.5" height="15" rx="1" fill="none" stroke="#24564A" stroke-width="1.5" stroke-dasharray="2.2 1.8"/></svg><span class="pending">[PRODUCT_NAME]</span></a>
+<nav class="nav" aria-label="Page sections"><a href="#how-it-works">How it works</a><a href="#photo-tips">Photo tips</a><a href="#faq">FAQ</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap tool-head">
+<div>
+<h1>AI Clothes Swap</h1>
+<p class="subhead">Upload a photo of a person and a photo of an outfit. Get one AI-generated image of that person wearing that outfit.</p>
+<p class="limit-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Changes clothing only. For adults 18+.</p>
+</div>
+<div class="head-index mono" aria-hidden="true"><span>01 · Your photo</span><span>02 · Outfit image</span><span>03 · Result</span></div>
+</div>
+
+<div class="wrap" id="tool">
+<div class="workbench">
+<section class="panel inputs" aria-label="Upload and confirm">
+<div class="panel-head"><span class="mono">Input · two images</span><span class="mono">Step 1–2</span></div>
+<div class="uploads">
+<div class="slot is-error">
+<p class="slot-label"><span class="idx">01</span>Your photo</p>
+<div class="slot-body"><span class="glyph" style="color:var(--c-error)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6"/><path d="m15 9-6 6"/></svg></span><span class="choose-col"><button type="button" class="btn btn-choose" aria-label="Upload your photo">Choose another file</button></span></div>
+<p class="slot-msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 2.8 19.5h18.4L12 3.5Z"/><path d="M12 9.5v4.5"/><path d="M12 17h.01"/></svg><span>This file type isn't supported. Choose a JPG, PNG, or WebP image.</span></p>
+<p class="slot-meta">A clear, front-facing photo where the body is visible.<span class="fmt">JPG, PNG, or WebP.</span></p>
+</div>
+<div class="slot">
+<p class="slot-label"><span class="idx">02</span>Outfit image</p>
+<div class="slot-body corners"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7.2a1.8 1.8 0 1 1 1.8-1.8"/><path d="M12 7.2v1.6L3.8 14.6a1.4 1.4 0 0 0 .8 2.6h14.8a1.4 1.4 0 0 0 .8-2.6L12 8.8"/></svg></span><span class="choose-col"><button type="button" class="btn btn-choose" aria-label="Upload an outfit image">Choose outfit</button></span></div>
+
+<p class="slot-meta">A flat lay or a photo where the garment is easy to see.<span class="fmt">JPG, PNG, or WebP.</span></p>
+</div>
+</div>
+<div class="consent">
+<input type="checkbox" id="consent" name="consent" aria-required="true">
+<div><label for="consent">I confirm that the person in this photo is me or an adult who has given permission, that everyone shown is 18 or older, and that I will not use this tool for sexual, non-consensual, or face-swapping content. I understand my images are sent to a third-party AI generation provider to create the result. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></label>
+<p class="short">Adults only (18+). Do not upload photos of minors or of people who have not agreed.</p></div>
+</div>
+<div class="action"><button type="submit" class="btn btn-primary btn-lg" aria-disabled="true" disabled>Swap clothes</button><p class="status" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>Add an outfit image to continue.</span></p></div>
+</section>
+<section class="panel output" aria-labelledby="out-h">
+<div class="panel-head"><span class="mono" id="out-h">Output · before / after</span><span class="mono">Step 3</span></div>
+<div class="compare"><div class="frame"><p class="frame-label"><span>Original photo</span></p><div class="frame-box corners"><span class="frame-msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg><span>Appears after you upload</span></span></div></div><div class="frame"><p class="frame-label"><span>Result</span></p><div class="frame-box corners"><span class="frame-msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg><span>Appears after generation</span></span></div></div></div>
+<p class="result-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>AI-generated preview. Results may differ from the real outfit.</span></p>
+</section>
+</div>
+</div>
+
+<section class="section wrap" id="how-it-works">
+<div class="section-head"><span class="mono">Section 01</span><h2>How an AI clothes swap works</h2></div>
+<div class="steps">
+<div class="step"><h3>1. Upload your photo</h3><p>Choose a photo of the person whose outfit you want to change.</p></div>
+<div class="step"><h3>2. Upload an outfit image</h3><p>Choose a photo of the outfit: a flat lay, a product shot, or someone wearing it.</p></div>
+<div class="step"><h3>3. Generate and download the result</h3><p>Confirm the upload notice, then select Swap clothes. When the result is ready, compare it with the original photo and download it.</p></div>
+</div></section>
+
+<section class="section wrap" id="photo-tips">
+<div class="section-head"><span class="mono">Section 02</span><h2>Photo tips for better clothes swap results</h2></div>
+<div class="tips">
+<div class="good"><h3>Photos that work better</h3><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Use a clear, well-lit photo of one person, facing the camera, with the body visible.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Use an outfit image where the garment is fully visible and not hidden by bags, hands, or other objects.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pick an outfit image that shows the type of clothing you want to change, such as a top, a dress, or a full outfit.</li>
+</ul></div>
+<div class="limits"><h3>What the result can and can't show</h3><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>The result is an AI-generated preview for ideas and inspiration.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>It does not show sizing or fit, and it is not a recommendation to buy.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Details such as patterns, logos, and fabric texture may differ from the outfit image.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>The tool changes clothing only. The person's face and identity are not changed.</li>
+</ul></div>
+</div></section>
+
+<section class="section wrap" id="before-you-upload">
+<div class="section-head"><span class="mono">Section 03</span><h2>Before you upload</h2></div>
+<div class="rules"><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Upload only your own photo, or a photo of an adult who has given you permission.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Do not upload photos of anyone under 18, including childhood photos.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Do not upload nude or sexual images, and do not use the tool to create them.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Your images are sent to a third-party AI generation provider to create the result. They are kept only as long as needed to process your request and deliver the result, then deleted. See the <a href="privacy.html">Privacy Policy</a>.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Full rules: <a href="terms.html#acceptable-use">Acceptable Use</a>.</li>
+</ul></div></section>
+
+<section class="section wrap" id="faq">
+<div class="section-head"><span class="mono">Section 04</span><h2>AI clothes swap FAQ</h2></div>
+<div class="faq">
+<details open><summary><span>What does this AI clothes swap tool do?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">It generates one image of a person wearing a different outfit. You upload a photo of the person and a photo of the outfit, and the tool creates an AI-generated preview with the clothing changed.</p></details>
+<details open><summary><span>Do I need to upload two images?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">Yes. You need both a person photo (Your photo) and an outfit image. If one is missing, Swap clothes stays unavailable.</p></details>
+<details><summary><span>Which file types can I upload?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">JPG, PNG, and WebP. If a file is not supported or is too large, the upload area shows a message and you can choose another file.</p></details>
+<details><summary><span>Does the tool change faces?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">No. The tool changes clothing only. The person's face and identity stay the same.</p></details>
+<details><summary><span>Can I upload a photo of someone else?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">Only if that person is an adult who has given you permission. Do not upload photos of celebrities or other people without their permission, and do not upload photos of anyone under 18.</p></details>
+<details><summary><span>How are my photos handled?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">Your images are used only to generate the result you asked for. They are sent to a third-party AI image generation provider to create the result, and they are kept only as long as needed to process your request and deliver it, then deleted. We do not use your uploaded images or results to train our own models. Details are in the Privacy Policy.</p></details>
+<details><summary><span>Why is Swap clothes unavailable?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">Swap clothes stays unavailable until both images are uploaded and the confirmation box is checked. The confirmation is required and is not checked by default.</p></details>
+<details><summary><span>What happens if the swap fails or is unavailable?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">You see an error or a "temporarily unavailable" message, and you can try again later. The tool does not show a sample image or any other image in place of your result.</p></details>
+</div></section>
+
+<section class="wrap"><div class="cta-band">
+<div><h2>Swap the outfit in your photo</h2><p>Upload your photo and an outfit image, then generate your result.</p></div>
+<a class="btn btn-lg" href="#tool">Swap clothes</a>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="home-empty.html"><svg class="mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect x="1" y="1" width="24" height="24" rx="4" fill="none" stroke="#1C1D1B" stroke-width="1.5"/><rect x="5.5" y="5.5" width="6.5" height="15" rx="1" fill="#1C1D1B"/><rect x="14" y="5.5" width="6.5" height="15" rx="1" fill="none" stroke="#24564A" stroke-width="1.5" stroke-dasharray="2.2 1.8"/></svg><span class="pending">[PRODUCT_NAME]</span></a>
+<nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<p class="foot-note">Adults 18+ only. Changes clothing only.</p>
+</div></footer>
+</body>
+</html>
