@@ -1,0 +1,43 @@
+PASS GET / -> 200
+PASS GET /privacy -> 200
+PASS GET /terms -> 200
+PASS GET /privacy/ -> 200
+PASS GET /cookies -> 404
+PASS GET /cookies serves 404 page with noindex
+PASS GET /refund -> 404
+PASS GET /refund serves 404 page with noindex
+PASS GET /contact -> 404
+PASS GET /contact serves 404 page with noindex
+PASS GET /unknown -> 404
+PASS GET /unknown serves 404 page with noindex
+PASS GET /acceptable-use -> 404
+PASS GET /acceptable-use serves 404 page with noindex
+PASS GET /checkout -> 404
+PASS GET /checkout serves 404 page with noindex
+PASS GET /pricing -> 404
+PASS GET /pricing serves 404 page with noindex
+PASS GET /robots.txt -> 200
+PASS GET /sitemap.xml -> 200
+PASS GET /styles.css -> 200
+PASS GET /app.js -> 200
+PASS GET /assets/fonts/IBMPlexMono-Regular.ttf -> 200
+PASS GET /api/health -> {generation_configured:false}
+PASS health has X-Robots-Tag noindex
+PASS missing consent -> consent_required
+PASS consent=false -> consent_required
+PASS consent=yes -> consent_required
+PASS missing person -> missing_person_image
+PASS missing outfit -> missing_outfit_image
+PASS text file -> unsupported_format
+PASS text bytes declared as image/png -> unsupported_format (magic bytes)
+PASS valid request, key not configured -> 503 unavailable generation_not_configured, no result_url
+PASS POST /api/swap has X-Robots-Tag noindex
+PASS GET /api/swap/:job_id returns unavailable job
+PASS GET /api/swap/:job_id has X-Robots-Tag noindex
+PASS GET /api/swap/:unknown -> 404
+PASS GET /api/swap -> 405
+PASS GET /api/results/:id unknown -> 404 noindex
+PASS GET /api/results (listing) -> 404, results not listable
+PASS unknown API path -> 404 noindex
+
+41 passed, 0 failed

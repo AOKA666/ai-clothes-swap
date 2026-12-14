@@ -1,0 +1,77 @@
+--- viewport desktop
+PASS desktop empty state
+PASS desktop empty status copy
+PASS desktop consent unchecked by default
+PASS desktop Swap disabled when empty
+PASS desktop no horizontal scroll
+PASS desktop person selected
+PASS desktop checking finished
+PASS desktop unsupported format message
+PASS desktop both selected, consent unchecked
+PASS desktop consent attention style
+PASS desktop ready
+PASS desktop Swap enabled when ready
+PASS desktop backend returns 503 generation_not_configured
+PASS desktop service unavailable copy
+PASS desktop no result image shown when unavailable
+PASS desktop No result image label
+PASS desktop quota_reached status copy
+PASS desktop quota_reached shows no result image
+PASS desktop quota_reached notice banner inside viewport
+PASS desktop quota_reached has no purchase/upgrade entry
+PASS desktop quota_reached disables Swap
+PASS desktop quota_reached shows no invented quota number / unlimited
+PASS desktop content_rejected status copy
+PASS desktop content_rejected shows no result image
+PASS desktop content_rejected notice banner inside viewport
+PASS desktop generation_failed status copy
+PASS desktop generation_failed shows no result image
+PASS desktop generation_failed notice banner inside viewport
+PASS desktop generation_timeout status copy
+PASS desktop generation_timeout shows no result image
+PASS desktop generation_timeout notice banner inside viewport
+PASS desktop no page/console errors
+--- viewport mobile
+PASS mobile empty state
+PASS mobile empty status copy
+PASS mobile consent unchecked by default
+PASS mobile Swap disabled when empty
+PASS mobile no horizontal scroll
+PASS mobile person selected
+PASS mobile checking finished
+PASS mobile unsupported format message
+PASS mobile both selected, consent unchecked
+PASS mobile consent attention style
+PASS mobile ready
+PASS mobile Swap enabled when ready
+PASS mobile backend returns 503 generation_not_configured
+PASS mobile service unavailable copy
+PASS mobile no result image shown when unavailable
+PASS mobile No result image label
+PASS mobile quota_reached status copy
+PASS mobile quota_reached shows no result image
+PASS mobile quota_reached notice banner inside viewport
+PASS mobile quota_reached has no purchase/upgrade entry
+PASS mobile quota_reached disables Swap
+PASS mobile quota_reached shows no invented quota number / unlimited
+PASS mobile content_rejected status copy
+PASS mobile content_rejected shows no result image
+PASS mobile content_rejected notice banner inside viewport
+PASS mobile generation_failed status copy
+PASS mobile generation_failed shows no result image
+PASS mobile generation_failed notice banner inside viewport
+PASS mobile generation_timeout status copy
+PASS mobile generation_timeout shows no result image
+PASS mobile generation_timeout notice banner inside viewport
+PASS mobile: design rule .workbench.has-result .output{order:-1} present
+PASS mobile no page/console errors
+PASS /privacy HTTP 200
+PASS /privacy mobile no horizontal scroll
+PASS /terms HTTP 200
+PASS /terms mobile no horizontal scroll
+PASS /does-not-exist HTTP 404
+PASS /does-not-exist mobile no horizontal scroll
+PASS /cookies HTTP 404
+PASS /cookies mobile no horizontal scroll
+
+73 passed, 0 failed

@@ -1,0 +1,117 @@
+
+> build
+> node scripts/build.mjs
+
+built: 404.html, app.js, assets, index.html, privacy.html, robots.txt, sitemap.xml, styles.css, terms.html, tokens.css
+PASS home: all links point to contract routes
+PASS home: no href="#"
+PASS home: no design file links left
+PASS home: no link to /cookies
+PASS home: no link to /refund
+PASS home: no link to /contact
+PASS home: no price/purchase/upgrade/checkout button or link
+PASS home: footer links are exactly /privacy, /terms
+PASS home: [PRODUCT_NAME] placeholder kept
+PASS home: no concrete email address
+PASS privacy: all links point to contract routes
+PASS privacy: no href="#"
+PASS privacy: no design file links left
+PASS privacy: no link to /cookies
+PASS privacy: no link to /refund
+PASS privacy: no link to /contact
+PASS privacy: no price/purchase/upgrade/checkout button or link
+PASS privacy: footer links are exactly /privacy, /terms
+PASS privacy: [PRODUCT_NAME] placeholder kept
+PASS privacy: no concrete email address
+PASS terms: all links point to contract routes
+PASS terms: no href="#"
+PASS terms: no design file links left
+PASS terms: no link to /cookies
+PASS terms: no link to /refund
+PASS terms: no link to /contact
+PASS terms: no price/purchase/upgrade/checkout button or link
+PASS terms: footer links are exactly /privacy, /terms
+PASS terms: [PRODUCT_NAME] placeholder kept
+PASS terms: no concrete email address
+PASS nf: all links point to contract routes
+PASS nf: no href="#"
+PASS nf: no design file links left
+PASS nf: no link to /cookies
+PASS nf: no link to /refund
+PASS nf: no link to /contact
+PASS nf: no price/purchase/upgrade/checkout button or link
+PASS nf: footer links are exactly /privacy, /terms
+PASS nf: [PRODUCT_NAME] placeholder kept
+PASS nf: no concrete email address
+PASS home: relative canonical /
+PASS privacy: relative canonical /privacy
+PASS terms: relative canonical /terms
+PASS home: no https://[DOMAIN]
+PASS privacy: no https://[DOMAIN]
+PASS terms: no https://[DOMAIN]
+PASS nf: no https://[DOMAIN]
+PASS 404: no canonical
+PASS 404: noindex
+PASS home: JSON-LD equals copy/faq-schema.md block with relative URLs
+PASS home: WebApplication + FAQPage
+PASS home: no Offer/price/rating
+PASS home: FAQPage matches visible FAQ verbatim (8/8)
+PASS privacy: WebPage JSON-LD
+PASS terms: WebPage JSON-LD
+PASS 404: no JSON-LD
+PASS home: frozen copy "AI Clothes Swap"
+PASS home: frozen copy "Upload a photo of a person and a photo of an out"
+PASS home: frozen copy "Changes clothing only. For adults 18+."
+PASS home: frozen copy "I confirm that the person in this photo is me or"
+PASS home: frozen copy "Adults only (18+). Do not upload photos of minor"
+PASS home: frozen copy "How an AI clothes swap works"
+PASS home: frozen copy "Photo tips for better clothes swap results"
+PASS home: frozen copy "Before you upload"
+PASS home: frozen copy "AI clothes swap FAQ"
+PASS home: frozen copy "Swap the outfit in your photo"
+PASS home: frozen copy "Adults 18+ only. Changes clothing only."
+PASS home: frozen copy "AI-generated preview. Results may differ from th"
+PASS home: frozen title
+PASS privacy: frozen title
+PASS terms: frozen title
+PASS status copy present: "Choose outfit"
+PASS status copy present: "Try again"
+PASS status copy present: "Choose another file"
+PASS status copy present: "Add your photo and an outfit image to continue."
+PASS status copy present: "Add an outfit image to continue."
+PASS status copy present: "Add your photo to continue."
+PASS status copy present: "Check the confirmation box to continue."
+PASS status copy present: "Checking your image…"
+PASS status copy present: "Creating your result… Keep this page open."
+PASS status copy present: "Your result is ready."
+PASS status copy present: "This file type isn't supported. Choose a JPG, PNG, or WebP i"
+PASS status copy present: "This file is too large. Choose a smaller image."
+PASS status copy present: "The swap didn't finish. Please try again."
+PASS status copy present: "The swap took too long and stopped. Please try again."
+PASS status copy present: "Clothes swap is temporarily unavailable. Please try again la"
+PASS status copy present: "This request can't be processed because it doesn't meet our "
+PASS status copy present: "You've reached the usage limit for now. Please try again lat"
+PASS status copy present: "The download didn't start. Please try again."
+PASS status copy present: "This result is no longer available. Generate a new one if yo"
+PASS privacy: every line of compliance/privacy.md present (80 lines)
+PASS terms: every line of compliance/terms.md present (50 lines)
+PASS terms/acceptable-use: every line of compliance/acceptable-use.md present (27 lines)
+PASS legal: DRAFT notices kept
+PASS terms: #acceptable-use appendix anchor
+PASS legal: contact placeholder kept
+PASS home: consent unchecked by default and aria-required
+PASS home: Swap clothes disabled initially
+PASS no image files in public/
+PASS no <img> in static HTML
+PASS sitemap lists only /, /privacy, /terms
+PASS robots.txt exists
+PASS design label kept: Appears after you upload
+PASS design label kept: Appears after generation
+PASS design label kept: Input · two images
+PASS design label kept: Output · before / after
+PASS design label kept: Section 01
+PASS design label kept: Skip to content
+PASS design label kept: Selected
+PASS design label kept: No result image
+
+110 passed, 0 failed
