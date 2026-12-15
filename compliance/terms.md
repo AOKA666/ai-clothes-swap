@@ -1,10 +1,8 @@
 # Terms of Service
 
-Last updated: 14 December 2026
+Last updated: 15 December 2026
 
-> DRAFT for product disclosure review. Not legal advice. Not a compliance approval. Placeholders in [square brackets] must be resolved before publication.
-
-These Terms of Service ("Terms") apply when you use this website (the "Site", an online AI clothes swap tool; product name [to be confirmed]). By using the Site, you agree to these Terms and to the Acceptable Use rules in Section 4. If you do not agree, do not use the Site.
+These Terms of Service ("Terms") apply when you use this website (the "Site", an online AI clothes swap tool called OutfitSwap). By using the Site, you agree to these Terms and to the Acceptable Use rules in Section 4. If you do not agree, do not use the Site.
 
 ## 1. What the Site does
 
@@ -53,7 +51,7 @@ We may reject uploads or requests, block access, and delete stored content where
 
 ## 6. Availability and limits
 
-The Site is provided on an "as is" and "as available" basis. Features may change, be limited, or be unavailable. Usage limits may apply. [Usage limits to be confirmed.]
+The Site is provided on an "as is" and "as available" basis. Features may change, be limited, or be unavailable. Usage limits may apply.
 
 ## 7. Fees and payments
 
@@ -81,4 +79,4 @@ We may update these Terms. The "Last updated" date shows when they last changed.
 
 ## 13. Contact
 
-Contact the Site at its own contact email address: [the Site's own hello@ address at its domain — to be published once the domain is confirmed].
+To contact the Site: a contact email (a hello@ address at the Site's own domain) will be published once a domain is confirmed. Until then, this preview on workers.dev does not publish a contact email.

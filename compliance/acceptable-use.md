@@ -1,8 +1,6 @@
 # Acceptable Use Rules
 
-Last updated: 14 December 2026
-
-> DRAFT for product disclosure review. Not legal advice. These rules are part of the Terms of Service. They can be shown on the Terms page and summarized next to the upload area. Placeholders in [square brackets] must be resolved before publication.
+Last updated: 15 December 2026
 
 The AI clothes swap tool is for trying outfits on photos of adults, with permission. The following uses are not allowed.
 
@@ -42,4 +40,4 @@ The AI clothes swap tool is for trying outfits on photos of adults, with permiss
 
 We may reject content, block access, and delete stored images where these rules are broken. Content that is rejected is not returned as a result.
 
-To report misuse, non-consensual images, or images involving a minor, contact the Site at its own contact email address: [the Site's own hello@ address at its domain — to be published once the domain is confirmed].
+To report misuse, non-consensual images, or images involving a minor, a contact email for the Site (a hello@ address at the Site's own domain) will be published once a domain is confirmed. Until then, this preview on workers.dev does not publish a contact email.

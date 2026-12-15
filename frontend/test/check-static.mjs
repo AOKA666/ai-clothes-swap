@@ -37,7 +37,7 @@ for (const [k, html] of Object.entries(pages)) {
   const fl = [...footer.matchAll(/<nav aria-label="Legal">([\s\S]*?)<\/nav>/g)][0][1];
   const flinks = [...fl.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   ok(JSON.stringify(flinks) === JSON.stringify(route.footer_links), k + ": footer links are exactly /privacy, /terms", flinks.join(","));
-  ok(html.includes("[PRODUCT_NAME]"), k + ": [PRODUCT_NAME] placeholder kept");
+  ok(html.includes("<span>OutfitSwap</span>") && !html.includes("[PRODUCT_NAME]"), k + ": brand OutfitSwap shown, no [PRODUCT_NAME] placeholder");
   const emails = (text(html).match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi) || []);
   ok(emails.length === 0, k + ": no concrete email address", emails.join(","));
 }
@@ -106,9 +106,10 @@ for (const [s, target, label] of [["compliance/privacy.md", pText, "privacy"], [
   const missing = lines.filter((l) => !target.includes(l.replace(/\s+/g, " ")));
   ok(missing.length === 0, label + ": every line of " + s + " present (" + lines.length + " lines)", missing.slice(0, 3).join(" | "));
 }
-ok(/DRAFT for product disclosure review/.test(pages.privacy) && /DRAFT for product disclosure review/.test(pages.terms), "legal: DRAFT notices kept");
+ok(!/DRAFT for product disclosure review/.test(pages.privacy) && !/DRAFT for product disclosure review/.test(pages.terms), "legal: DRAFT notices removed for soft publish");
 ok(pages.terms.includes('id="acceptable-use"'), "terms: #acceptable-use appendix anchor");
-ok(/to be published once the domain is confirmed/.test(pages.privacy) && /to be published once the domain is confirmed/.test(pages.terms), "legal: contact placeholder kept");
+ok(/will be published once a domain is confirmed/.test(pages.privacy) && /will be published once a domain is confirmed/.test(pages.terms), "legal: contact deferred until domain confirmed");
+ok(!/\[[^\]]*\]/.test(pages.privacy.replace(/<script[\s\S]*?<\/script>/g,"")) , "privacy: no square-bracket placeholders");
 
 // 6. consent default unchecked, required
 const cb = pages.home.match(/<input type="checkbox" id="consent"[^>]*>/)[0];
