@@ -1,0 +1,2 @@
+{"job_id":"cae54eb4a9664bd0a512a135d5cd6bd4","status":"unavailable","result_url":null,"error_code":"generation_not_configured"} HTTP 200
+GET /api/results/abc -> 404

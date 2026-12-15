@@ -1,0 +1,47 @@
+# PM review extra observations — 2026-12-14 21:15:33 CST
+/index.html      status=200 robots_header=[] canonical=<link rel="canonical" href="/"> meta_robots=
+/privacy.html    status=200 robots_header=[] canonical=<link rel="canonical" href="/privacy"> meta_robots=
+/terms.html      status=200 robots_header=[] canonical=<link rel="canonical" href="/terms"> meta_robots=
+/                status=200 robots_header=[] canonical=<link rel="canonical" href="/"> meta_robots=
+
+## served HTML sha256 == frontend/public file
+/ served=cb06ccd8d47316bf6060dc22fb471356c5449aa605787d1fc6360cec52954b09 file=cb06ccd8d47316bf6060dc22fb471356c5449aa605787d1fc6360cec52954b09
+/privacy served=d09676469fbf9915ca07fa18137df51a65bfef89e459327f7140f76d4cbb590d file=d09676469fbf9915ca07fa18137df51a65bfef89e459327f7140f76d4cbb590d
+/terms served=01fb5120443f1c664b431442a815e7a9eacde9091fff255331294edcd39da772 file=01fb5120443f1c664b431442a815e7a9eacde9091fff255331294edcd39da772
+
+## implementation file hashes
+65b1cd2e57965195f14d934e92482600bd5a2d32
+8c1206e5e0ca5dccd555621ef3ffa8d00abd08b05d75b91a82e6b3f107f5a4c5  backend/src/index.js
+f7c80ffbb6fd22e9624030f4c5cd73ea0cd2fb94a2b26236429f9f0ef58afcf1  backend/wrangler.toml
+cb06ccd8d47316bf6060dc22fb471356c5449aa605787d1fc6360cec52954b09  frontend/public/index.html
+a21f951f9f3dea27709b2f0f478f5ae5115c374e99086c900a4b7c947fc87b1d  frontend/public/app.js
+d09676469fbf9915ca07fa18137df51a65bfef89e459327f7140f76d4cbb590d  frontend/public/privacy.html
+01fb5120443f1c664b431442a815e7a9eacde9091fff255331294edcd39da772  frontend/public/terms.html
+ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6  frontend/public/404.html
+e58116ee54b7d7dd9f3bbfb9c0d3e95120f497c58bf51f92f18454004e4c3f61  frontend/public/robots.txt
+45de23dd0ac8d696728bd7aa5175c7b082ff0878b6741b45d0358b1d2e2381f9  frontend/public/sitemap.xml
+68abf0223a33cbb701d2f5d483110ba4600a8fdc8d6a497aa5798b4b27290c0f  prd/prd-v1.md
+36c6f03e750d78f74f9c3cfdbd284dbfe6b984bdf33f1c75308e64f77e8d2cef  contracts/route-contract.json
+d04c9d52b0c144a3d5d5180239530ca328387ce984642f10815b8b11a2cc8116  contracts/data-contract.json
+
+## grep payment / price / numeric limit claims in frontend/public
+frontend/public/terms.html:54:<p>Payments are currently closed. The Site does not currently sell paid plans, credits, or subscriptions, and does not collect pay
+frontend/public/terms.html:54:Payments are currently closed
+frontend/public/privacy.html:37:Payments are currently closed
+
+## <img> in static HTML
+(no <img> in static HTML)
+## external URLs in public (excluding schema/sitemap namespaces)
+(none)
+
+## other repos
+drape: b569f40
+ai-clothes-swap-new (OutfitShift): ac4b4b7
+
+## worktree at review time
+ M stage-status.md
+?? compliance/evidence/implementation-review/
+?? compliance/implementation-compliance-handoff-zh.md
+?? compliance/implementation-compliance-review-2026-12-14.md
+?? frontend/midctrl-review-07-08.md
+?? pm-gate/

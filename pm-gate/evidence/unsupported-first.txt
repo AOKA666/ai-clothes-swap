@@ -1,0 +1,2 @@
+390x844 outfit=txt on empty page: {"scrollY":0,"vh":844,"msg":"This file type isn't supported. Choose a JPG, PNG, or WebP image.","msgTop":820,"msgBottom":859,"msgFullyVisible":false,"state":"empty","btnDisabled":true}
+1280x900 outfit=txt on empty page: {"scrollY":0,"vh":900,"msg":"This file type isn't supported. Choose a JPG, PNG, or WebP image.","msgTop":573,"msgBottom":612,"msgFullyVisible":true,"state":"empty","btnDisabled":true}

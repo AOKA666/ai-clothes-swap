@@ -1,0 +1,11 @@
+# POST /api/swap rejection checks (no generation triggered; never consent=true with both images) 2026-12-15 10:05:00 CST
+no consent field, both images                           {"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}  HTTP 403
+consent=false, both images                              {"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}  HTTP 403
+consent=on, both images                                 {"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}  HTTP 403
+consent=1, both images                                  {"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}  HTTP 403
+consent empty, both images                              {"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}  HTTP 403
+consent=true, no images                                 {"status":"failed","error_code":"missing_person_image","message":"Person image is required."}  HTTP 400
+consent=true, person only                               {"status":"failed","error_code":"missing_outfit_image","message":"Outfit image is required."}  HTTP 400
+consent=true, both, outfit declared text/plain            HTTP 000
+consent=true, both, outfit declared text/plain (retry)  {"status":"failed","error_code":"unsupported_format","message":"Unsupported file type."}  HTTP 415
+consent=true, both, outfit bytes = text file            {"status":"failed","error_code":"unsupported_format","message":"Unsupported file type."}  HTTP 415

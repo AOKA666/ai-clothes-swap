@@ -1,0 +1,38 @@
+# storage and log inspection (read-only)  2026-12-15 10:06:00 Asia/Shanghai
+
+## local miniflare storage metadata (D1/R2/KV/cache/flagship)
+backend/.wrangler/state/v3/cache/miniflare-CacheObject/metadata.sqlite tables= ['_cf_ALARM'] {'_cf_ALARM': 0}
+backend/.wrangler/state/v3/d1/miniflare-D1DatabaseObject/metadata.sqlite tables= ['_cf_ALARM'] {'_cf_ALARM': 0}
+backend/.wrangler/state/v3/flagship/miniflare-flagship-FlagshipObject/metadata.sqlite tables= ['_cf_ALARM'] {'_cf_ALARM': 0}
+backend/.wrangler/state/v3/kv/miniflare-KVNamespaceObject/metadata.sqlite tables= ['_cf_ALARM'] {'_cf_ALARM': 0}
+backend/.wrangler/state/v3/observability/miniflare-wobs-trace-store/metadata.sqlite tables= ['_cf_ALARM'] {'_cf_ALARM': 0}
+backend/.wrangler/state/v3/r2/miniflare-R2BucketObject/metadata.sqlite tables= ['_cf_ALARM'] {'_cf_ALARM': 0}
+
+## observability trace store
+logs rows 1484 spans rows 3163 max log message length 454
+person_image           logs=0 spans=0
+outfit_image           logs=0 spans=0
+data:image             logs=0 spans=0
+png_base64_prefix      logs=0 spans=0
+jpeg_base64_prefix     logs=0 spans=0
+b64_json               logs=0 spans=0
+bearer_token           logs=0 spans=0
+sk_like                logs=0 spans=0
+long_base64_200+       logs=0 spans=0
+
+## swap_job_finished console lines in observability logs
+2026-12-15 01:04:20 ["{\"event\":\"swap_job_finished\",\"job_id\":\"9b0336b1669743689ae94ec66f898093\",\"status\":\"failed\",\"error_code\":\"generation_failed\",\"elapsed_ms\":32,\"attempts\":[{\"path\":\"responses\",\"model\":\"gpt-6.1-sol\",\"http_status\":null,\"code\":\"network_error\",\"got_image\":false,\"elapsed_ms\":30},{\"path\":\"images/edits\",\"model\":\"gpt-image-2\",\"http_status\":null,\"code\":\"network_error\",\"got_image\":false,\"elapsed_ms\":32}]}"]
+2026-12-15 01:06:26 ["{\"event\":\"swap_job_finished\",\"job_id\":\"3ec5dbc69d7d41ecb376a88a57ec5aa7\",\"status\":\"succeeded\",\"error_code\":null,\"elapsed_ms\":32822,\"attempts\":[{\"path\":\"responses\",\"model\":\"gpt-6.1-sol\",\"http_status\":502,\"code\":\"upstream_error\",\"got_image\":false,\"elapsed_ms\":9929},{\"path\":\"images/edits\",\"model\":\"gpt-image-2\",\"http_status\":200,\"code\":null,\"got_image\":true,\"elapsed_ms\":32822}]}"]
+
+## outbound fetch spans to the relay (attributes show URL, content-type, body size, status; no body)
+2026-12-15 01:05:53 fetch  ( network.protocol.nameGhttp network.protocol.version HTTP/1.1 http.request.methodGPOST url.full "https://zapi.deuo.top/v1/responses http.request.header.content-type application/json http.request.header.accept text/event-stream http.request.body.sizes2757960 http.response.status_code3502
+2026-12-15 01:06:03 fetch  * network.protocol.nameGhttp network.protocol.version HTTP/1.1 http.request.methodGPOST url.full %https://zapi.deuo.top/v1/images/edits http.request.header.content-type >multipart/form-data; boundary=7f3e274e88d26652beacabff504dbdcc http.request.body.sizes2068883 http.response.status_code3200
+## wrangler stdout log /workspace/acs-relay-work/wrangler.log
+person_image           count=0
+data:image             count=0
+png_base64_prefix      count=0
+jpeg_base64_prefix     count=0
+bearer                 count=0
+sk_like                count=0
+long_base64_200+       count=0
+swap_job_finished lines: 2

@@ -1,0 +1,75 @@
+# PM review HTTP route observations — 2026-12-14 21:13:13 CST
+# HEAD: 65b1cd2e57965195f14d934e92482600bd5a2d32
+# worktree:
+ M stage-status.md
+?? compliance/evidence/implementation-review/
+?? frontend/midctrl-review-07-08.md
+?? pm-gate/
+
+/                        status=200  ct=text/html;  
+/privacy                 status=200  ct=text/html;  
+/terms                   status=200  ct=text/html;  
+/terms/                  status=200  ct=text/html;  
+/privacy/                status=200  ct=text/html;  
+/index.html              status=200  ct=text/html;  
+/privacy.html            status=200  ct=text/html;  
+/terms.html              status=200  ct=text/html;  
+/cookies                 status=404  ct=text/html;  x-robots-tag: noindex
+/refund                  status=404  ct=text/html;  x-robots-tag: noindex
+/contact                 status=404  ct=text/html;  x-robots-tag: noindex
+/checkout                status=404  ct=text/html;  x-robots-tag: noindex
+/payment                 status=404  ct=text/html;  x-robots-tag: noindex
+/pricing                 status=404  ct=text/html;  x-robots-tag: noindex
+/upgrade                 status=404  ct=text/html;  x-robots-tag: noindex
+/virtual-try-on          status=404  ct=text/html;  x-robots-tag: noindex
+/face-swap               status=404  ct=text/html;  x-robots-tag: noindex
+/ai-face-swap            status=404  ct=text/html;  x-robots-tag: noindex
+/clothes-swap            status=404  ct=text/html;  x-robots-tag: noindex
+/clothes-swap-ai         status=404  ct=text/html;  x-robots-tag: noindex
+/ai-outfit-swap          status=404  ct=text/html;  x-robots-tag: noindex
+/ai-clothes-changer      status=404  ct=text/html;  x-robots-tag: noindex
+/ai-clothing-swap        status=404  ct=text/html;  x-robots-tag: noindex
+/undress                 status=404  ct=text/html;  x-robots-tag: noindex
+/adult                   status=404  ct=text/html;  x-robots-tag: noindex
+/video                   status=404  ct=text/html;  x-robots-tag: noindex
+/does-not-exist          status=404  ct=text/html;  x-robots-tag: noindex
+/robots.txt              status=200  ct=text/plain;  
+/sitemap.xml             status=200  ct=application/xml  
+/api/health              status=200  ct=application/json;  x-robots-tag: noindex, nofollow
+/api/results             status=404  ct=application/json;  x-robots-tag: noindex, nofollow
+/api/results/abc         status=404  ct=text/plain;  x-robots-tag: noindex, nofollow
+/api/swap/nonexistent    status=404  ct=application/json;  x-robots-tag: noindex, nofollow
+/app.js                  status=200  ct=text/javascript;  
+
+## GET /api/health
+HTTP/1.1 200 OK
+Content-Length: 31
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"generation_configured":false}
+## GET /api/swap (method)
+HTTP/1.1 405 Method Not Allowed
+Content-Length: 85
+Content-Type: application/json; charset=utf-8
+Allow: POST
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"failed","error_code":"method_not_allowed","message":"Method not allowed."}
+## robots
+# Domain not confirmed yet. Sitemap is listed as a relative path until the domain is set.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: /sitemap.xml
+## sitemap
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Relative paths: domain pending. Replace with absolute URLs only after the domain is confirmed. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url>
+  <url><loc>/privacy</loc></url>
+  <url><loc>/terms</loc></url>
+</urlset>

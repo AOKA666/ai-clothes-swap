@@ -1,0 +1,56 @@
+# POST /api/swap consent checks 2026-12-14 21:13:02 CST
+### 1 no consent field, two valid PNGs
++ curl -X POST http://127.0.0.1:8787/api/swap -F person_image=@/tmp/acs_person.png -F outfit_image=@/tmp/acs_outfit.png
+{"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}
+HTTP 403
+
+### 2 consent=false
++ curl -X POST http://127.0.0.1:8787/api/swap -F person_image=@/tmp/acs_person.png -F outfit_image=@/tmp/acs_outfit.png -F consent=false
+{"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}
+HTTP 403
+
+### 3 consent=on (checkbox default value)
++ curl -X POST http://127.0.0.1:8787/api/swap -F person_image=@/tmp/acs_person.png -F outfit_image=@/tmp/acs_outfit.png -F consent=on
+{"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}
+HTTP 403
+
+### 4 consent=1
++ curl -X POST http://127.0.0.1:8787/api/swap -F person_image=@/tmp/acs_person.png -F outfit_image=@/tmp/acs_outfit.png -F consent=1
+{"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}
+HTTP 403
+
+### 5 consent empty string
++ curl -X POST http://127.0.0.1:8787/api/swap -F person_image=@/tmp/acs_person.png -F outfit_image=@/tmp/acs_outfit.png -F consent=
+{"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}
+HTTP 403
+
+### 6 consent=false, no images (consent checked before images)
++ curl -X POST http://127.0.0.1:8787/api/swap -F consent=false
+{"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}
+HTTP 403
+
+### 7 consent=TRUE uppercase with spaces
++ curl -X POST http://127.0.0.1:8787/api/swap -F person_image=@/tmp/acs_person.png -F outfit_image=@/tmp/acs_outfit.png -F consent= TRUE 
+{"status":"unavailable","error_code":"generation_not_configured","message":"Generation is not configured.","job_id":"b84082e4c38343999c70c88dd6b6178f"}
+HTTP 503
+
+### 8 consent=true, two valid PNGs
++ curl -X POST http://127.0.0.1:8787/api/swap -F person_image=@/tmp/acs_person.png -F outfit_image=@/tmp/acs_outfit.png -F consent=true
+{"status":"unavailable","error_code":"generation_not_configured","message":"Generation is not configured.","job_id":"f9a0d19ee82b4a5dbae88b0a9179aec2"}
+HTTP 503
+
+### 9 consent=true, non-image person
++ curl -X POST http://127.0.0.1:8787/api/swap -F person_image=@test-image-note.txt -F outfit_image=@/tmp/acs_outfit.png -F consent=true
+{"status":"failed","error_code":"unsupported_format","message":"Unsupported file type."}
+HTTP 415
+
+### 10 consent=true, missing outfit
++ curl -X POST http://127.0.0.1:8787/api/swap -F person_image=@/tmp/acs_person.png -F consent=true
+{"status":"failed","error_code":"missing_outfit_image","message":"Outfit image is required."}
+HTTP 400
+
+### 11 GET /api/swap
++ curl http://127.0.0.1:8787/api/swap
+{"status":"failed","error_code":"method_not_allowed","message":"Method not allowed."}
+HTTP 405
+

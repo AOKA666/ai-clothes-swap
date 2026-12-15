@@ -1,0 +1,30 @@
+{
+  "started_at": "2026-12-14T17:05:53.161Z",
+  "person": "/workspace/drape-continue/repo/public/look00.jpg",
+  "outfit": "/workspace/drape-continue/repo/public/blazer.png",
+  "post_status": 202,
+  "post_elapsed_s": 0.086,
+  "post_body": {
+    "job_id": "3ec5dbc69d7d41ecb376a88a57ec5aa7",
+    "status": "queued",
+    "result_url": null,
+    "error_code": null
+  },
+  "poll_http_status": 200,
+  "job_final": {
+    "job_id": "3ec5dbc69d7d41ecb376a88a57ec5aa7",
+    "status": "succeeded",
+    "result_url": "/api/results/cd7d6f1acb63479d91e85c60c78eeb05",
+    "error_code": null
+  },
+  "total_elapsed_s": 33.229,
+  "result": {
+    "url": "/api/results/cd7d6f1acb63479d91e85c60c78eeb05",
+    "http_status": 200,
+    "mime": "image/png",
+    "bytes": 1988953,
+    "sha256": "65c4c8e8d717f7b5cc070cc9622baa0447d21785fa263dec8baf90a7da02ac0e",
+    "saved": "/workspace/ai-clothes-swap-pipeline/qa/relay-generation-2026-12-15/result.png"
+  },
+  "finished_at": "2026-12-14T17:06:26.445Z"
+}

@@ -1,0 +1,71 @@
+# PM r2 API observations (read-only GET) — 2026-12-15 10:04:58 CST
+HEAD: 65b1cd2e57965195f14d934e92482600bd5a2d32
+ M backend/src/index.js
+ M backend/wrangler.toml
+ M stage-status.md
+?? compliance/evidence/implementation-review-2026-12-15/
+?? compliance/evidence/implementation-review/
+?? compliance/implementation-compliance-handoff-zh.md
+?? compliance/implementation-compliance-review-2026-12-14.md
+?? frontend/midctrl-review-07-08.md
+?? frontend/midctrl-review-compliance-impl.md
+?? frontend/midctrl-review-pm-impl.md
+?? frontend/midctrl-review-qa.md
+?? frontend/midctrl-review-seo-local.md
+?? pm-gate/
+?? qa/
+
+## working tree backend hashes
+15ec5febe2f749e7d0672aef39f0556e5b3be8c31abcd63837ae2727eeb0690c  ../../../backend/src/index.js
+9dfab3fc3037597cc0f124ec8663635ce9b71d886477465581b2109edd09e1cf  ../../../backend/wrangler.toml
+a21f951f9f3dea27709b2f0f478f5ae5115c374e99086c900a4b7c947fc87b1d  ../../../frontend/public/app.js
+
+## GET /api/health
+HTTP/1.1 200 OK
+Content-Length: 30
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"generation_configured":true}
+## GET /api/swap/3ec5dbc69d7d41ecb376a88a57ec5aa7
+HTTP/1.1 200 OK
+Content-Length: 145
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"job_id":"3ec5dbc69d7d41ecb376a88a57ec5aa7","status":"succeeded","result_url":"/api/results/cd7d6f1acb63479d91e85c60c78eeb05","error_code":null}
+## GET /api/results/cd7d6f1acb63479d91e85c60c78eeb05
+HTTP/1.1 200 OK
+Content-Length: 1988953
+Content-Type: image/png
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+65c4c8e8d717f7b5cc070cc9622baa0447d21785fa263dec8baf90a7da02ac0e  api/result-from-api.png
+65c4c8e8d717f7b5cc070cc9622baa0447d21785fa263dec8baf90a7da02ac0e  ../../../qa/relay-generation-2026-12-15/result.png
+api/result-from-api.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+1988953 bytes
+
+## QA sample files
+90273a638fa8f1c482039038cf36b9fa573b4aac40ca947859071ff72646568d  ../../../qa/relay-generation-2026-12-15/attempt0-local-redirect-error.json
+b661c0979da898a08952b09c6930d7a16f77cac3c2658a8d558fbb340ae3e573  ../../../qa/relay-generation-2026-12-15/generation-log.json
+55eb9320cca889079f919aba15965512f6ceaca5d720b88c4af5b28ee1633588  ../../../qa/relay-generation-2026-12-15/input-outfit-blazer.png
+c324aaef7be5a7718c4e081d5ec2c802353a0763775d5ba663c7a3479525db6f  ../../../qa/relay-generation-2026-12-15/input-person-look00.jpg
+83878d978ec6e576626a641a3e29c68375e609fe900637dd2fcca4072766091d  ../../../qa/relay-generation-2026-12-15/notes.md
+65c4c8e8d717f7b5cc070cc9622baa0447d21785fa263dec8baf90a7da02ac0e  ../../../qa/relay-generation-2026-12-15/result.png
+
+## routes
+/                  200
+/privacy           200
+/terms             200
+/checkout          404
+/pricing           404
+/face-swap         404
+/virtual-try-on    404
+/does-not-exist    404
+
+## input provenance
+c324aaef7be5a7718c4e081d5ec2c802353a0763775d5ba663c7a3479525db6f  /workspace/drape-continue/repo/public/look00.jpg
+55eb9320cca889079f919aba15965512f6ceaca5d720b88c4af5b28ee1633588  /workspace/drape-continue/repo/public/blazer.png

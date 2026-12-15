@@ -1,0 +1,301 @@
+{
+ "before": {
+  "consentChecked": false,
+  "consentHasCheckedAttr": false,
+  "submitDisabled": true,
+  "limitNote": "Changes clothing only. For adults 18+.",
+  "footNote": "Adults 18+ only. Changes clothing only.",
+  "consentLabel": "I confirm that the person in this photo is me or an adult who has given permission, that everyone shown is 18 or older, and that I will not use this tool for sexual, non-consensual, or face-swapping content. I understand my images are sent to a third-party AI generation provider to create the result. Terms · Privacy",
+  "consentShort": "Adults only (18+). Do not upload photos of minors or of people who have not agreed."
+ },
+ "afterUpload": {
+  "consentChecked": false,
+  "submitDisabled": true,
+  "status": "Check the confirmation box to continue.",
+  "state": "consent_required"
+ },
+ "postsBefore": 0,
+ "postsAfterDisabledSubmit": 0,
+ "afterCheck": {
+  "consentChecked": true,
+  "submitDisabled": false
+ },
+ "afterSubmit": {
+  "state": "service_unavailable",
+  "banner": "Clothes swap is temporarily unavailable. Please try again later.",
+  "resultImgs": [],
+  "events": [
+   {
+    "event": "upload_person",
+    "detail": null,
+    "t": 1797254013991
+   },
+   {
+    "event": "upload_outfit",
+    "detail": null,
+    "t": 1797254014599
+   },
+   {
+    "event": "swap_click",
+    "detail": null,
+    "t": 1797254015486
+   },
+   {
+    "event": "swap_error",
+    "detail": {
+     "error_code": "generation_not_configured"
+    },
+    "t": 1797254015502
+   },
+   {
+    "event": "service_unavailable_shown",
+    "detail": null,
+    "t": 1797254015505
+   }
+  ]
+ },
+ "afterReload": {
+  "consentChecked": false,
+  "events": null
+ },
+ "storage": {
+  "localStorage": [],
+  "sessionStorage": [],
+  "cookie": ""
+ },
+ "cookies": [],
+ "idb": [],
+ "serviceWorkers": 0,
+ "hosts": [
+  "http://127.0.0.1:8787",
+  "blob://"
+ ],
+ "requests": [
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/",
+   "type": "document"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/styles.css",
+   "type": "stylesheet"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/app.js",
+   "type": "script"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/tokens.css",
+   "type": "stylesheet"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/api/health",
+   "type": "fetch"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/InstrumentSans-Variable.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/IBMPlexMono-Medium.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/BricolageGrotesque-Variable.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/IBMPlexMono-Regular.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/favicon.ico",
+   "type": "other"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/privacy",
+   "type": "document"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/styles.css",
+   "type": "stylesheet"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/tokens.css",
+   "type": "stylesheet"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/InstrumentSans-Variable.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/IBMPlexMono-Medium.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/BricolageGrotesque-Variable.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/IBMPlexMono-Regular.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/terms",
+   "type": "document"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/styles.css",
+   "type": "stylesheet"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/tokens.css",
+   "type": "stylesheet"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/InstrumentSans-Variable.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/IBMPlexMono-Medium.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/BricolageGrotesque-Variable.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/IBMPlexMono-Regular.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/",
+   "type": "document"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/styles.css",
+   "type": "stylesheet"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/app.js",
+   "type": "script"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/tokens.css",
+   "type": "stylesheet"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/api/health",
+   "type": "fetch"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/InstrumentSans-Variable.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/IBMPlexMono-Medium.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/BricolageGrotesque-Variable.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/IBMPlexMono-Regular.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "blob:http://127.0.0.1:8787/d59a3e4a-c187-4e0f-9c61-40b891e47517",
+   "type": "image"
+  },
+  {
+   "m": "GET",
+   "url": "blob:http://127.0.0.1:8787/5539fe18-d142-4e8d-94e2-94a7637ef853",
+   "type": "image"
+  },
+  {
+   "m": "POST",
+   "url": "http://127.0.0.1:8787/api/swap",
+   "type": "fetch"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/",
+   "type": "document"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/styles.css",
+   "type": "stylesheet"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/app.js",
+   "type": "script"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/tokens.css",
+   "type": "stylesheet"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/InstrumentSans-Variable.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/IBMPlexMono-Medium.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/BricolageGrotesque-Variable.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/assets/fonts/IBMPlexMono-Regular.ttf",
+   "type": "font"
+  },
+  {
+   "m": "GET",
+   "url": "http://127.0.0.1:8787/api/health",
+   "type": "fetch"
+  }
+ ],
+ "setCookieResponses": []
+}

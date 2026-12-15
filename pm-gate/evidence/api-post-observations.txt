@@ -1,0 +1,105 @@
+# PM review API POST observations — 2026-12-14 21:13:21 CST
+# Fixtures are synthetic solid-color PNGs generated for this review, not photos, not results.
+
+### A. no consent, two PNGs
+HTTP/1.1 403 Forbidden
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}
+
+### B. consent=false, two PNGs
+HTTP/1.1 403 Forbidden
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"failed","error_code":"consent_required","message":"Consent confirmation is required."}
+
+### C. consent=true, missing person
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"failed","error_code":"missing_person_image","message":"Person image is required."}
+
+### D. consent=true, missing outfit
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"failed","error_code":"missing_outfit_image","message":"Outfit image is required."}
+
+### E. consent=true, outfit is text/plain
+HTTP/1.1 415 Unsupported Media Type
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"failed","error_code":"unsupported_format","message":"Unsupported file type."}
+
+### F. consent=true, outfit declared image/png but text bytes
+HTTP/1.1 415 Unsupported Media Type
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"failed","error_code":"unsupported_format","message":"Unsupported file type."}
+
+### G. consent=true, valid two PNGs (legal submit)
+HTTP/1.1 503 Service Unavailable
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"unavailable","error_code":"generation_not_configured","message":"Generation is not configured.","job_id":"309199ed9e1442e0ac9aaee75dc32c48"}
+job_id extracted: 309199ed9e1442e0ac9aaee75dc32c48
+
+### H. GET /api/swap/309199ed9e1442e0ac9aaee75dc32c48
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"job_id":"309199ed9e1442e0ac9aaee75dc32c48","status":"unavailable","result_url":null,"error_code":"generation_not_configured"}
+
+### I. GET /api/results/309199ed9e1442e0ac9aaee75dc32c48
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+Not found
+
+### J. non-multipart body
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"failed","error_code":"missing_person_image","message":"Person image is required."}
+
+### K. consent=TRUE uppercase, valid PNGs
+HTTP/1.1 503 Service Unavailable
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"unavailable","error_code":"generation_not_configured","message":"Generation is not configured.","job_id":"173b9e85a44e40f79d19293450a04614"}
+
+### L. oversize guard: Content-Length > 100MiB (engineering guard, not product limit)
+HTTP/1.1 503 Service Unavailable
+Content-Type: text/plain;charset=UTF-8
+
+Your worker restarted mid-request. Please try sending the request again. Only GET or HEAD requests are retried automatically.
+
+### M. health after posts
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"generation_configured":false}

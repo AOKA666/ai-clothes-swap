@@ -1,0 +1,21 @@
+# HTTP route checks 2026-12-14 21:12:48 CST
+/                    200 OK | 
+/privacy             200 OK | 
+/terms               200 OK | 
+/cookies             404 Not | x-robots-tag: noindex
+/refund              404 Not | x-robots-tag: noindex
+/contact             404 Not | x-robots-tag: noindex
+/acceptable-use      404 Not | x-robots-tag: noindex
+/checkout            404 Not | x-robots-tag: noindex
+/payment             404 Not | x-robots-tag: noindex
+/pricing             404 Not | x-robots-tag: noindex
+/face-swap           404 Not | x-robots-tag: noindex
+/privacy-policy      404 Not | x-robots-tag: noindex
+/terms-of-service    404 Not | x-robots-tag: noindex
+/index.html          200 OK | 
+/privacy.html        200 OK | 
+/terms.html          200 OK | 
+/api/health          200 OK | x-robots-tag: noindex, nofollow
+
+## GET /api/health body
+{"generation_configured":false}

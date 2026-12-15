@@ -1,0 +1,184 @@
+=== smoke 2026-12-14 21:18:07 CST ===
+HEAD 65b1cd2e57965195f14d934e92482600bd5a2d32
+impl 0250628b0d6ef577f7311942ffbec4481282dc90
+drape b569f4008ab0997b771ff04bb8c8a384ad5924cd
+outfitshift ac4b4b7b6e53c142a3dfb3b2bf7c855eee328ccc
+----- GET / -----
+HTTP/1.1 200 OK
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "cda51f8da8f34b2aa05dcbb541c8f5e2"
+CF-Cache-Status: HIT
+
+body_bytes 19105 sha256 cb06ccd8d47316bf6060dc22fb471356c5449aa605787d1fc6360cec52954b09
+----- GET /index.html -----
+HTTP/1.1 200 OK
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "cda51f8da8f34b2aa05dcbb541c8f5e2"
+CF-Cache-Status: HIT
+
+body_bytes 19105 sha256 cb06ccd8d47316bf6060dc22fb471356c5449aa605787d1fc6360cec52954b09
+----- GET /privacy -----
+HTTP/1.1 200 OK
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "cbac3029c40d183537484e8365c5a2be"
+CF-Cache-Status: HIT
+
+body_bytes 10345 sha256 d09676469fbf9915ca07fa18137df51a65bfef89e459327f7140f76d4cbb590d
+----- GET /privacy.html -----
+HTTP/1.1 200 OK
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "cbac3029c40d183537484e8365c5a2be"
+CF-Cache-Status: HIT
+
+body_bytes 10345 sha256 d09676469fbf9915ca07fa18137df51a65bfef89e459327f7140f76d4cbb590d
+----- GET /privacy/ -----
+HTTP/1.1 200 OK
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "cbac3029c40d183537484e8365c5a2be"
+CF-Cache-Status: HIT
+
+body_bytes 10345 sha256 d09676469fbf9915ca07fa18137df51a65bfef89e459327f7140f76d4cbb590d
+----- GET /terms -----
+HTTP/1.1 200 OK
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "696855de82731e5a979fd71651d292bc"
+CF-Cache-Status: HIT
+
+body_bytes 11553 sha256 01fb5120443f1c664b431442a815e7a9eacde9091fff255331294edcd39da772
+----- GET /terms.html -----
+HTTP/1.1 200 OK
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "696855de82731e5a979fd71651d292bc"
+CF-Cache-Status: HIT
+
+body_bytes 11553 sha256 01fb5120443f1c664b431442a815e7a9eacde9091fff255331294edcd39da772
+----- GET /terms/ -----
+HTTP/1.1 200 OK
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "696855de82731e5a979fd71651d292bc"
+CF-Cache-Status: HIT
+
+body_bytes 11553 sha256 01fb5120443f1c664b431442a815e7a9eacde9091fff255331294edcd39da772
+----- GET /robots.txt -----
+HTTP/1.1 200 OK
+Content-Length: 152
+Content-Type: text/plain; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "a71758a2fa479fcb4c784338246b5260"
+CF-Cache-Status: HIT
+
+body_bytes 152 sha256 e58116ee54b7d7dd9f3bbfb9c0d3e95120f497c58bf51f92f18454004e4c3f61
+----- GET /sitemap.xml -----
+HTTP/1.1 200 OK
+Content-Length: 304
+Content-Type: application/xml
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "d622c27765ac5ab980065ef54c954a2b"
+CF-Cache-Status: HIT
+
+body_bytes 304 sha256 45de23dd0ac8d696728bd7aa5175c7b082ff0878b6741b45d0358b1d2e2381f9
+----- GET /app.js -----
+HTTP/1.1 200 OK
+Content-Length: 25222
+Content-Type: text/javascript; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "5427d5c75a93970714b4422ab0d54a8e"
+CF-Cache-Status: HIT
+
+body_bytes 25222 sha256 a21f951f9f3dea27709b2f0f478f5ae5115c374e99086c900a4b7c947fc87b1d
+----- GET /styles.css -----
+HTTP/1.1 200 OK
+Content-Length: 18294
+Content-Type: text/css; charset=utf-8
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "e26818e7f6ee3e7cc9083fdda9d5d94e"
+CF-Cache-Status: HIT
+
+body_bytes 18294 sha256 226552eee9a2cef7f91a9acd6ee7801fd6065e3f180e90b8c7cbc73cbcd37b43
+----- GET /cookies -----
+HTTP/1.1 404 Not Found
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+x-robots-tag: noindex
+
+body_bytes 1962 sha256 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+----- GET /refund -----
+HTTP/1.1 404 Not Found
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+x-robots-tag: noindex
+
+body_bytes 1962 sha256 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+----- GET /contact -----
+HTTP/1.1 404 Not Found
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+x-robots-tag: noindex
+
+body_bytes 1962 sha256 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+----- GET /checkout -----
+HTTP/1.1 404 Not Found
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+x-robots-tag: noindex
+
+body_bytes 1962 sha256 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+----- GET /payment -----
+HTTP/1.1 404 Not Found
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+x-robots-tag: noindex
+
+body_bytes 1962 sha256 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+----- GET /pricing -----
+HTTP/1.1 404 Not Found
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+x-robots-tag: noindex
+
+body_bytes 1962 sha256 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+----- GET /virtual-try-on -----
+HTTP/1.1 404 Not Found
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+x-robots-tag: noindex
+
+body_bytes 1962 sha256 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+----- GET /face-swap -----
+HTTP/1.1 404 Not Found
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+x-robots-tag: noindex
+
+body_bytes 1962 sha256 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+----- GET /does-not-exist -----
+HTTP/1.1 404 Not Found
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=utf-8
+x-robots-tag: noindex
+
+body_bytes 1962 sha256 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+----- GET /api/health -----
+HTTP/1.1 200 OK
+Content-Length: 31
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+body_bytes 31 sha256 7958b38d2b37222ccd39951aa4514e7e32da915787e63439039b53ff3066a8ab

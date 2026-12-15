@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-12-14T17:04:19.972Z",
+  "person": "/workspace/drape-continue/repo/public/look00.jpg",
+  "outfit": "/workspace/drape-continue/repo/public/blazer.png",
+  "post_status": 202,
+  "post_elapsed_s": 0.071,
+  "post_body": {
+    "job_id": "9b0336b1669743689ae94ec66f898093",
+    "status": "queued",
+    "result_url": null,
+    "error_code": null
+  },
+  "poll_http_status": 502,
+  "job_final": {
+    "job_id": "9b0336b1669743689ae94ec66f898093",
+    "status": "failed",
+    "result_url": null,
+    "error_code": "generation_failed",
+    "message": "Generation failed."
+  },
+  "total_elapsed_s": 3.087,
+  "finished_at": "2026-12-14T17:04:23.081Z"
+}

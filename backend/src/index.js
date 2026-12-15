@@ -1,7 +1,8 @@
 // 08 backend — ai clothes swap pipeline, local implementation only. Not deployed.
 // Contract: contracts/data-contract.json, contracts/route-contract.json.
 // Secrets are read only from env by variable name (IMAGE_GEN_API_KEY, IMAGE_GEN_PROVIDER, IMAGE_GEN_BASE_URL).
-// No provider adapter is implemented because the provider is pending (null). Nothing is ever faked as a result.
+// Provider adapter: Lock's relay (OpenAI-compatible responses API with the image_generation tool,
+// one fallback to /images/edits). The key is never logged or returned. Nothing is ever faked as a result.
 
 const ALLOWED_MIME = ["image/jpeg", "image/png", "image/webp"];
 
@@ -75,12 +76,20 @@ function nonEmpty(v) {
   return typeof v === "string" && v.trim().length > 0;
 }
 
-// Generation counts as configured only if all three variables are set AND a provider adapter exists.
-// The provider is pending, so no adapter exists and this is always false in this implementation.
+// Real provider adapter: present in this implementation.
+const PROVIDER_ADAPTER_AVAILABLE = true;
+const DEFAULT_PROVIDER = "responses-relay";
+const DEFAULT_BASE_URL = "https://zapi.deuo.top/v1";
+const RELAY_ACTOR_HEADER = "local-image-extension";
+const RESPONSES_MODEL = "gpt-6.1-sol";
+const EDITS_MODEL = "gpt-image-2";
+// Provider budget per call. Runs in the background (waitUntil); the browser polls /api/swap/:job_id.
+const PROVIDER_TIMEOUT_MS = 280000;
+
+// Generation counts as configured only if IMAGE_GEN_API_KEY is present AND the adapter exists.
+// IMAGE_GEN_PROVIDER / IMAGE_GEN_BASE_URL are optional non-secret vars with defaults above.
 function generationConfigured(env) {
-  const varsSet = nonEmpty(env.IMAGE_GEN_API_KEY) && nonEmpty(env.IMAGE_GEN_PROVIDER) && nonEmpty(env.IMAGE_GEN_BASE_URL);
-  const adapterAvailable = false;
-  return varsSet && adapterAvailable;
+  return PROVIDER_ADAPTER_AVAILABLE && nonEmpty(env.IMAGE_GEN_API_KEY);
 }
 
 function sniffMime(bytes) {
@@ -106,7 +115,233 @@ function recordJob(job) {
   if (jobs.size > 1000) jobs.delete(jobs.keys().next().value);
 }
 
-async function handleSwap(request, env) {
+
+// ---------- Provider adapter (relay) ----------
+
+const SWAP_PROMPT = "Use the image generation tool to EDIT the FIRST image (the person photo). Edit the person photo so that this person wears the outfit shown in the SECOND image. Return one photorealistic image of that same person wearing the outfit. Preserve the person's identity, exact face, eyes, hair, expression, skin, body shape, pose, camera distance, viewpoint, framing, lighting and background. Use the SECOND image strictly as the clothing reference, never as identity or scene. Match the outfit's garment types, colors, cut, fabric and details. Natural fit, drape, shadows and occlusion. Fully clothed. No collage, no side-by-side, no split image, no text, no borders.";
+const SWAP_INSTRUCTIONS = "You are a virtual try-on editor. Always use the image_generation tool to edit the first input image.";
+
+function bytesToBase64(bytes) {
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  return btoa(bin);
+}
+
+function base64ToBytes(b64) {
+  try {
+    const bin = atob(String(b64).replace(/\s+/g, ""));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  } catch {
+    return null;
+  }
+}
+
+// Accept only real image bytes (jpeg/png/webp) of a plausible size.
+function validImage(bytes) {
+  if (!bytes || bytes.length < 1024) return null;
+  const mime = sniffMime(bytes);
+  return mime ? { bytes, mime } : null;
+}
+
+function relayBase(env) {
+  const b = nonEmpty(env.IMAGE_GEN_BASE_URL) ? env.IMAGE_GEN_BASE_URL.trim() : DEFAULT_BASE_URL;
+  return b.replace(/\/+$/, "");
+}
+
+function classifyProviderFailure(status, code) {
+  const c = String(code || "").toLowerCase();
+  if (/moderation|content_policy|safety|rejected/.test(c)) return "content_rejected";
+  if (status === 408 || status === 504 || /timeout|timed_out/.test(c)) return "generation_timeout";
+  return "generation_failed";
+}
+
+function isTimeoutError(e) {
+  return e && (e.name === "TimeoutError" || e.name === "AbortError");
+}
+
+// Primary path: POST {base}/responses, model gpt-6.1-sol, image_generation tool, person first, outfit second.
+async function callResponses(env, personDataUrl, outfitDataUrl, signal) {
+  const body = {
+    model: RESPONSES_MODEL,
+    instructions: SWAP_INSTRUCTIONS,
+    store: false,
+    stream: true,
+    input: [{
+      role: "user",
+      content: [
+        { type: "input_text", text: SWAP_PROMPT },
+        { type: "input_image", image_url: personDataUrl, detail: "high" },
+        { type: "input_image", image_url: outfitDataUrl, detail: "high" }
+      ]
+    }],
+    tools: [{ type: "image_generation" }],
+    tool_choice: "auto"
+  };
+  const res = await fetch(relayBase(env) + "/responses", {
+    method: "POST",
+    redirect: "manual",
+    headers: {
+      authorization: "Bearer " + env.IMAGE_GEN_API_KEY,
+      "x-openai-actor-authorization": RELAY_ACTOR_HEADER,
+      "content-type": "application/json",
+      accept: "text/event-stream"
+    },
+    body: JSON.stringify(body),
+    signal
+  });
+  const info = { path: "responses", model: RESPONSES_MODEL, http_status: res.status };
+  const fromObj = (v) => {
+    if (!v || typeof v !== "object") return { img: null };
+    if (v.error || v.type === "response.failed" || v.type === "error") {
+      return { img: null, code: v.error?.code || v.error?.type || v.response?.error?.code || v.code || "failed" };
+    }
+    const out = v.item ? [v.item] : (v.response?.output || v.output || []);
+    for (const x of Array.isArray(out) ? out : []) {
+      if (x && x.type === "image_generation_call" && x.result) {
+        const img = validImage(base64ToBytes(x.result));
+        if (img) return { img };
+      }
+    }
+    return { img: null };
+  };
+  const ct = res.headers.get("content-type") || "";
+  if (!res.ok) {
+    const e = await res.json().catch(() => null);
+    return { ...info, img: null, code: e?.error?.code || e?.error?.type || "http_" + res.status };
+  }
+  if (ct.includes("application/json")) {
+    const r = fromObj(await res.json().catch(() => null));
+    return { ...info, img: r.img, code: r.code || (r.img ? null : "no_image") };
+  }
+  let pending = "";
+  let lastCode = null;
+  const handleLine = (line) => {
+    if (!line.startsWith("data:")) return null;
+    const data = line.slice(5).trim();
+    if (!data || data === "[DONE]") return null;
+    let v;
+    try { v = JSON.parse(data); } catch { return null; }
+    const r = fromObj(v);
+    if (r.code) lastCode = r.code;
+    return r.img;
+  };
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    pending += value;
+    const lines = pending.split("\n");
+    pending = lines.pop();
+    for (const line of lines) {
+      const img = handleLine(line.trim());
+      if (img) { try { await reader.cancel(); } catch {} return { ...info, img, code: null }; }
+    }
+  }
+  if (pending.trim()) {
+    const img = handleLine(pending.trim());
+    if (img) return { ...info, img, code: null };
+  }
+  return { ...info, img: null, code: lastCode || "no_image" };
+}
+
+// Single fallback: POST {base}/images/edits, model gpt-image-2, image[] for both images.
+async function callEdits(env, person, outfit, signal) {
+  const form = new FormData();
+  form.append("image[]", new Blob([person.bytes], { type: person.mime }), person.mime === "image/jpeg" ? "person.jpg" : "person.png");
+  form.append("image[]", new Blob([outfit.bytes], { type: outfit.mime }), outfit.mime === "image/jpeg" ? "outfit.jpg" : "outfit.png");
+  form.set("model", EDITS_MODEL);
+  form.set("prompt", SWAP_PROMPT);
+  form.set("size", "1024x1536");
+  const res = await fetch(relayBase(env) + "/images/edits", {
+    method: "POST",
+    redirect: "manual",
+    headers: {
+      authorization: "Bearer " + env.IMAGE_GEN_API_KEY,
+      "x-openai-actor-authorization": RELAY_ACTOR_HEADER
+    },
+    body: form,
+    signal
+  });
+  const info = { path: "images/edits", model: EDITS_MODEL, http_status: res.status };
+  const data = await res.json().catch(() => null);
+  if (!res.ok) return { ...info, img: null, code: data?.error?.code || data?.error?.type || "http_" + res.status };
+  const b64 = data?.data?.[0]?.b64_json;
+  const img = b64 ? validImage(base64ToBytes(b64)) : null;
+  return { ...info, img, code: img ? null : "no_image" };
+}
+
+// Runs the provider. At most two paid calls: responses, then one edits fallback if no usable image.
+// Returns { ok, img, error_code, attempts }.
+async function runProvider(env, person, outfit) {
+  const attempts = [];
+  const started = Date.now();
+  const signal = AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
+  const personDataUrl = "data:" + person.mime + ";base64," + bytesToBase64(person.bytes);
+  const outfitDataUrl = "data:" + outfit.mime + ";base64," + bytesToBase64(outfit.bytes);
+
+  let primary;
+  try {
+    primary = await callResponses(env, personDataUrl, outfitDataUrl, signal);
+  } catch (e) {
+    primary = { path: "responses", model: RESPONSES_MODEL, http_status: null, img: null, code: isTimeoutError(e) ? "timeout" : "network_error", err: String(e && e.name) + ": " + String(e && e.message).slice(0, 200) + (e && e.cause ? " cause=" + String(e.cause.message || e.cause).slice(0,200) : "") };
+  }
+  attempts.push({ path: primary.path, model: primary.model, http_status: primary.http_status, code: primary.code, got_image: !!primary.img, elapsed_ms: Date.now() - started });
+  if (primary.img) return { ok: true, img: primary.img, attempts };
+  let lastCode = classifyProviderFailure(primary.http_status, primary.code);
+  if (lastCode === "content_rejected") return { ok: false, error_code: lastCode, attempts };
+
+  const provider = nonEmpty(env.IMAGE_GEN_PROVIDER) ? env.IMAGE_GEN_PROVIDER.trim() : DEFAULT_PROVIDER;
+  if (provider !== "responses-relay-no-fallback" && !signal.aborted) {
+    let fb;
+    try {
+      fb = await callEdits(env, person, outfit, signal);
+    } catch (e) {
+      fb = { path: "images/edits", model: EDITS_MODEL, http_status: null, img: null, code: isTimeoutError(e) ? "timeout" : "network_error", err: String(e && e.name) + ": " + String(e && e.message).slice(0, 200) + (e && e.cause ? " cause=" + String(e.cause.message || e.cause).slice(0,200) : "") };
+    }
+    attempts.push({ path: fb.path, model: fb.model, http_status: fb.http_status, code: fb.code, got_image: !!fb.img, elapsed_ms: Date.now() - started });
+    if (fb.img) return { ok: true, img: fb.img, attempts };
+    lastCode = classifyProviderFailure(fb.http_status, fb.code);
+  } else if (signal.aborted) {
+    lastCode = "generation_timeout";
+  }
+  return { ok: false, error_code: lastCode, attempts };
+}
+
+async function finishJob(env, job_id, person, outfit) {
+  const job = jobs.get(job_id);
+  if (job) job.status = "processing";
+  const t0 = Date.now();
+  let outcome;
+  try {
+    outcome = await runProvider(env, person, outfit);
+  } catch {
+    outcome = { ok: false, error_code: "generation_failed", attempts: [] };
+  }
+  const j = jobs.get(job_id);
+  if (!j) return;
+  j.elapsed_ms = Date.now() - t0;
+  j.attempts = outcome.attempts;
+  if (outcome.ok) {
+    const result_id = newId();
+    results.set(result_id, { bytes: outcome.img.bytes, mime: outcome.img.mime, expires_at: null });
+    if (results.size > 50) results.delete(results.keys().next().value);
+    j.status = "succeeded";
+    j.result_key = result_id;
+    j.result_url = "/api/results/" + result_id;
+    j.error_code = null;
+  } else {
+    j.status = "failed";
+    j.result_url = null;
+    j.error_code = outcome.error_code || "generation_failed";
+  }
+  // Local diagnostics only: no key, no image bytes.
+  console.log(JSON.stringify({ event: "swap_job_finished", job_id, status: j.status, error_code: j.error_code, elapsed_ms: j.elapsed_ms, attempts: j.attempts }));
+}
+
+async function handleSwap(request, env, ctx) {
   const len = Number(request.headers.get("content-length") || 0);
   if (len > ENGINEERING_GUARD_MAX_REQUEST_BYTES) return fail("file_too_large");
   const ct = request.headers.get("content-type") || "";
@@ -151,18 +386,31 @@ async function handleSwap(request, env) {
     return fail("generation_not_configured", job_id);
   }
 
-  // Unreachable while no adapter exists. Kept so a future provider integration has a defined failure path.
-  recordJob({
-    job_id, status: "failed", result_key: null, result_url: null,
-    error_code: "generation_failed", created_at, expires_at: null, consent: true
-  });
-  return fail("generation_failed", job_id);
+  // Real provider. Uploaded bytes are held in memory only for the duration of the job.
+  const personBytes = new Uint8Array(await person.arrayBuffer());
+  const outfitBytes = new Uint8Array(await outfit.arrayBuffer());
+  const job = {
+    job_id, status: "queued", result_key: null, result_url: null,
+    error_code: null, created_at, expires_at: null, consent: true
+  };
+  recordJob(job);
+  const work = finishJob(env,
+    job_id,
+    { bytes: personBytes, mime: sniffMime(personBytes.subarray(0, 16)) },
+    { bytes: outfitBytes, mime: sniffMime(outfitBytes.subarray(0, 16)) });
+  if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(work);
+  return json({ job_id, status: "queued", result_url: null, error_code: null }, 202);
 }
 
 function handleJob(jobId) {
   const job = jobs.get(jobId);
   if (!job) return json({ status: "failed", error_code: "not_found", message: MESSAGES.not_found }, 404);
-  return json({ job_id: job.job_id, status: job.status, result_url: job.result_url, error_code: job.error_code });
+  const body = { job_id: job.job_id, status: job.status, result_url: job.result_url, error_code: job.error_code };
+  if (job.status === "failed" && job.error_code) {
+    body.message = MESSAGES[job.error_code] || "Request failed.";
+    return json(body, HTTP[job.error_code] || 502);
+  }
+  return json(body);
 }
 
 function handleResult(id, env) {
@@ -214,7 +462,7 @@ async function notFoundPage(env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname;
     const method = request.method.toUpperCase();
@@ -222,7 +470,7 @@ export default {
     if (pathname === "/api" || pathname.startsWith("/api/")) {
       if (pathname === "/api/swap") {
         if (method !== "POST") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "POST" });
-        return handleSwap(request, env);
+        return handleSwap(request, env, ctx);
       }
       let m = pathname.match(/^\/api\/swap\/([A-Za-z0-9_-]{1,64})$/);
       if (m) {

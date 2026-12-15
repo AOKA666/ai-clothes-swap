@@ -1,0 +1,77 @@
+time 2026-12-15 10:11:28 CST
+HEAD 65b1cd2e57965195f14d934e92482600bd5a2d32
+drape b569f4008ab0997b771ff04bb8c8a384ad5924cd
+outfitshift ac4b4b7b6e53c142a3dfb3b2bf7c855eee328ccc
+--- status ---
+ M backend/src/index.js
+ M backend/wrangler.toml
+ M compliance/privacy.md
+ M design/screens/privacy.html
+ M frontend/public/privacy.html
+ M stage-status.md
+?? compliance/evidence/implementation-review-2026-12-15/
+?? compliance/evidence/implementation-review/
+?? compliance/implementation-compliance-handoff-2026-12-15-zh.md
+?? compliance/implementation-compliance-handoff-zh.md
+?? compliance/implementation-compliance-review-2026-12-14.md
+?? compliance/implementation-compliance-review-2026-12-15.md
+?? compliance/privacy-revision-proposal-2026-12-15.md
+?? frontend/handoff-privacy-design-source-sync-2026-12-15.md
+?? frontend/handoff-privacy-relay-disclosure-2026-12-15.md
+?? frontend/midctrl-review-07-08.md
+?? frontend/midctrl-review-compliance-impl.md
+?? frontend/midctrl-review-pm-impl.md
+?? frontend/midctrl-review-qa.md
+?? frontend/midctrl-review-seo-local.md
+?? pm-gate/
+?? qa/
+--- diff stat ---
+ backend/src/index.js         | 280 ++++++++++++++++++++++++++++++++++++++++---
+ backend/wrangler.toml        |   3 +
+ compliance/privacy.md        |  29 +++--
+ design/screens/privacy.html  |  15 +--
+ frontend/public/privacy.html |  15 +--
+ stage-status.md              |  11 +-
+ 6 files changed, 306 insertions(+), 47 deletions(-)
+--- health ---
+HTTP/1.1 200 OK
+Content-Length: 30
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"generation_configured":true}
+--- existing job ---
+HTTP/1.1 404 Not Found
+Content-Length: 67
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+{"status":"failed","error_code":"not_found","message":"Not found."}
+--- existing result ---
+HTTP/1.1 404 Not Found
+Content-Length: 9
+Content-Type: text/plain; charset=utf-8
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+
+e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31  /tmp/acs-existing-result.png
+65c4c8e8d717f7b5cc070cc9622baa0447d21785fa263dec8baf90a7da02ac0e  qa/relay-generation-2026-12-15/result.png
+c324aaef7be5a7718c4e081d5ec2c802353a0763775d5ba663c7a3479525db6f  qa/relay-generation-2026-12-15/input-person-look00.jpg
+55eb9320cca889079f919aba15965512f6ceaca5d720b88c4af5b28ee1633588  qa/relay-generation-2026-12-15/input-outfit-blazer.png
+/tmp/acs-existing-result.png:                           ASCII text, with no line terminators
+qa/relay-generation-2026-12-15/input-person-look00.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 96x96, segment length 16, baseline, precision 8, 438x887, components 3
+qa/relay-generation-2026-12-15/input-outfit-blazer.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+--- pages ---
+/ 200 cb06ccd8d47316bf6060dc22fb471356c5449aa605787d1fc6360cec52954b09
+/privacy 200 757989d57345e979503960d03a748ef055c782c9f266c71207d3fc17c763825e
+/terms 200 01fb5120443f1c664b431442a815e7a9eacde9091fff255331294edcd39da772
+/privacy.html 200 757989d57345e979503960d03a748ef055c782c9f266c71207d3fc17c763825e
+/terms.html 200 01fb5120443f1c664b431442a815e7a9eacde9091fff255331294edcd39da772
+/favicon.ico 404 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+/robots.txt 200 e58116ee54b7d7dd9f3bbfb9c0d3e95120f497c58bf51f92f18454004e4c3f61
+/sitemap.xml 200 45de23dd0ac8d696728bd7aa5175c7b082ff0878b6741b45d0358b1d2e2381f9
+/checkout 404 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+/pricing 404 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6
+/does-not-exist 404 ff18a4d41511c4cb71814254999d930cb1f620e001753afc1ae4f34ea07820b6

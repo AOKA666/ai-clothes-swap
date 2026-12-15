@@ -12,3 +12,6 @@ run_worker_first = true
 
 [vars]
 PAYMENTS_ENABLED = "false"
+# Non-secret local provider settings. The API key is never written here.
+IMAGE_GEN_PROVIDER = "responses-relay"
+IMAGE_GEN_BASE_URL = "https://zapi.deuo.top/v1"

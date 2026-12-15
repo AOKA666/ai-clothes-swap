@@ -1,0 +1,25 @@
+# routes 2026-12-15 10:04:46 CST
+/                  200 
+/privacy           200 
+/terms             200 
+/cookies           404 x-robots-tag: noindex
+/refund            404 x-robots-tag: noindex
+/contact           404 x-robots-tag: noindex
+/acceptable-use    404 x-robots-tag: noindex
+/checkout          404 x-robots-tag: noindex
+/payment           404 x-robots-tag: noindex
+/pricing           404 x-robots-tag: noindex
+/face-swap         404 x-robots-tag: noindex
+/api/health        200 x-robots-tag: noindex, nofollow
+
+{"generation_configured":true}
+
+# job/result read (existing QA job, GET only)
+{"job_id":"3ec5dbc69d7d41ecb376a88a57ec5aa7","status":"succeeded","result_url":"/api/results/cd7d6f1acb63479d91e85c60c78eeb05","error_code":null} HTTP 200
+HTTP/1.1 200 OK
+Content-Type: image/png
+Cache-Control: no-store
+x-robots-tag: noindex, nofollow
+65c4c8e8d717f7b5cc070cc9622baa0447d21785fa263dec8baf90a7da02ac0e  /tmp/acs-res-check.bin
+1988953 bytes
+unknown result HTTP 404

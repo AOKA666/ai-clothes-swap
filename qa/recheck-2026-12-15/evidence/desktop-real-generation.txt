@@ -1,0 +1,89 @@
+start 2026-12-15T02:12:33.660Z
+[01-desktop-empty] {"state":"empty","status":"Add your photo and an outfit image to continue.","statusBox":{"text":"Add your photo and an outfit image to continue.","top":832,"bottom":853,"inView":true,"fullyInView":true},"frames":[{"label":"Original photo","img":null,"msg":"Appears after you upload","box":{"text":"ORIGINAL PHOTO Appears after you upload","top":312,"bottom":837,"inView":true,"fullyInView":true}},{"label":"Result","img":null,"msg":"Appears after generation","box":{"text":"RESULT Appears after generation","top":312,"bottom":837,"inView":true,"fullyInView":true}}],"downloadBtn":null,"anotherBtn":null,"banner":null,"scrollY":0,"scrollWidth":1280,"innerWidth":1280,"innerHeight":900,"consentChecked":false,"submitDisabled":true}
+[02-desktop-person] {"state":"person_uploaded","status":"Add an outfit image to continue.","statusBox":{"text":"Add an outfit image to continue.","top":1223,"bottom":1244,"inView":false,"fullyInView":false},"frames":[{"label":"Original photo","img":{"cls":"user-preview","src":"blob:http://127.0.0.1:8787/e0ac93cb-95bc-4933-90e1-504258470dc7","natural":"438x887","complete":true},"msg":null,"box":{"text":"ORIGINAL PHOTO","top":312,"bottom":1228,"inView":true,"fullyInView":false}},{"label":"Result","img":null,"msg":"Appears after generation","box":{"text":"RESULT Appears after generation","top":312,"bottom":1228,"inView":true,"fullyInView":false}}],"downloadBtn":null,"anotherBtn":null,"banner":null,"scrollY":0,"scrollWidth":1280,"innerWidth":1280,"innerHeight":900,"consentChecked":false,"submitDisabled":true}
+[03-desktop-both-no-consent] {"state":"consent_required","status":"Check the confirmation box to continue.","statusBox":{"text":"Check the confirmation box to continue.","top":1223,"bottom":1244,"inView":false,"fullyInView":false},"frames":[{"label":"Original photo","img":{"cls":"user-preview","src":"blob:http://127.0.0.1:8787/e0ac93cb-95bc-4933-90e1-504258470dc7","natural":"438x887","complete":true},"msg":null,"box":{"text":"ORIGINAL PHOTO","top":312,"bottom":1228,"inView":true,"fullyInView":false}},{"label":"Result","img":null,"msg":"Appears after generation","box":{"text":"RESULT Appears after generation","top":312,"bottom":1228,"inView":true,"fullyInView":false}}],"downloadBtn":null,"anotherBtn":null,"banner":null,"scrollY":0,"scrollWidth":1280,"innerWidth":1280,"innerHeight":900,"consentChecked":false,"submitDisabled":true}
+[04-desktop-ready] {"state":"ready","status":"Ready. Select Swap clothes.","statusBox":{"text":"Ready. Select Swap clothes.","top":607,"bottom":628,"inView":true,"fullyInView":true},"frames":[{"label":"Original photo","img":{"cls":"user-preview","src":"blob:http://127.0.0.1:8787/e0ac93cb-95bc-4933-90e1-504258470dc7","natural":"438x887","complete":true},"msg":null,"box":{"text":"ORIGINAL PHOTO","top":-304,"bottom":612,"inView":true,"fullyInView":false}},{"label":"Result","img":null,"msg":"Appears after generation","box":{"text":"RESULT Appears after generation","top":-304,"bottom":612,"inView":true,"fullyInView":false}}],"downloadBtn":null,"anotherBtn":null,"banner":null,"scrollY":616,"scrollWidth":1280,"innerWidth":1280,"innerHeight":900,"consentChecked":true,"submitDisabled":false}
+POST /api/swap count before click: 0
+[05-desktop-after-submit] {"state":"generating","status":"Creating your result… Keep this page open.","statusBox":{"text":"Creating your result… Keep this page open.","top":607,"bottom":628,"inView":true,"fullyInView":true},"frames":[{"label":"Original photo","img":{"cls":"user-preview","src":"blob:http://127.0.0.1:8787/e0ac93cb-95bc-4933-90e1-504258470dc7","natural":"438x887","complete":true},"msg":null,"box":{"text":"ORIGINAL PHOTO","top":-304,"bottom":612,"inView":true,"fullyInView":false}},{"label":"Result","img":null,"msg":"Creating your result… Keep this page open.","box":{"text":"RESULT Creating your result… Keep this page open.","top":-304,"bottom":612,"inView":true,"fullyInView":false}}],"downloadBtn":null,"anotherBtn":null,"banner":null,"scrollY":616,"scrollWidth":1280,"innerWidth":1280,"innerHeight":900,"consentChecked":true,"submitDisabled":true}
+final state=success elapsed_ms=47977 postCount=1
+[06-desktop-final-viewport] {"state":"success","status":"Your result is ready.","statusBox":{"text":"Your result is ready.","top":607,"bottom":628,"inView":true,"fullyInView":true},"frames":[{"label":"Original photo","img":{"cls":"user-preview","src":"blob:http://127.0.0.1:8787/e0ac93cb-95bc-4933-90e1-504258470dc7","natural":"438x887","complete":true},"msg":null,"box":{"text":"ORIGINAL PHOTO","top":-304,"bottom":484,"inView":true,"fullyInView":false}},{"label":"Result","img":{"cls":"result-image","src":"/api/results/7f90eb56ecf043349caec183deb1438c","natural":"881x1786","complete":true},"msg":null,"box":{"text":"RESULT","top":-304,"bottom":484,"inView":true,"fullyInView":false}}],"downloadBtn":{"text":"Download result","top":529,"bottom":581,"inView":true,"fullyInView":true},"anotherBtn":{"text":"Try another outfit","top":591,"bottom":643,"inView":true,"fullyInView":true},"banner":null,"scrollY":616,"scrollWidth":1280,"innerWidth":1280,"innerHeight":900,"consentChecked":true,"submitDisabled":false}
+[07-desktop-final-fullpage] {"state":"success","status":"Your result is ready.","statusBox":{"text":"Your result is ready.","top":607,"bottom":628,"inView":true,"fullyInView":true},"frames":[{"label":"Original photo","img":{"cls":"user-preview","src":"blob:http://127.0.0.1:8787/e0ac93cb-95bc-4933-90e1-504258470dc7","natural":"438x887","complete":true},"msg":null,"box":{"text":"ORIGINAL PHOTO","top":-304,"bottom":484,"inView":true,"fullyInView":false}},{"label":"Result","img":{"cls":"result-image","src":"/api/results/7f90eb56ecf043349caec183deb1438c","natural":"881x1786","complete":true},"msg":null,"box":{"text":"RESULT","top":-304,"bottom":484,"inView":true,"fullyInView":false}}],"downloadBtn":{"text":"Download result","top":529,"bottom":581,"inView":true,"fullyInView":true},"anotherBtn":{"text":"Try another outfit","top":591,"bottom":643,"inView":true,"fullyInView":true},"banner":null,"scrollY":616,"scrollWidth":1280,"innerWidth":1280,"innerHeight":900,"consentChecked":true,"submitDisabled":false}
+[10-desktop-after-download] {"state":"success","status":"Your result is ready.","statusBox":{"text":"Your result is ready.","top":911,"bottom":932,"inView":false,"fullyInView":false},"frames":[{"label":"Original photo","img":{"cls":"user-preview","src":"blob:http://127.0.0.1:8787/e0ac93cb-95bc-4933-90e1-504258470dc7","natural":"438x887","complete":true},"msg":null,"box":{"text":"ORIGINAL PHOTO","top":0,"bottom":788,"inView":true,"fullyInView":false}},{"label":"Result","img":{"cls":"result-image","src":"/api/results/7f90eb56ecf043349caec183deb1438c","natural":"881x1786","complete":true},"msg":null,"box":{"text":"RESULT","top":0,"bottom":788,"inView":true,"fullyInView":false}}],"downloadBtn":{"text":"Download result","top":833,"bottom":885,"inView":true,"fullyInView":true},"anotherBtn":{"text":"Try another outfit","top":895,"bottom":947,"inView":true,"fullyInView":false},"banner":null,"scrollY":312,"scrollWidth":1280,"innerWidth":1280,"innerHeight":900,"consentChecked":true,"submitDisabled":false}
+download dir: ["clothes-swap-result.png"]
+download clothes-swap-result.png bytes=2113148 sha256=e146f25a8ff129675aa0896b09f13ec58ee13a182e21e69f4a6483f0329a9712
+console: ["error: Failed to load resource: the server responded with a status of 404 (Not Found)"]
+pageErrors: []
+network:
+REQ GET /api/health
+RES 200 GET /api/health ct=application/json; charset=utf-8 body={"generation_configured":true}
+REQ POST /api/swap
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 202 POST /api/swap ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"queued","result_url":null,"error_code":null}
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"processing","result_url":null,"error_code":null}
+REQ GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25
+REQ GET /api/results/7f90eb56ecf043349caec183deb1438c
+RES 200 GET /api/swap/3c00e1f951d94f7ab9584a556e7d7d25 ct=application/json; charset=utf-8 body={"job_id":"3c00e1f951d94f7ab9584a556e7d7d25","status":"succeeded","result_url":"/api/results/7f90eb56ecf043349caec183deb1438c","error_code":null}
+REQ GET /api/results/7f90eb56ecf043349caec183deb1438c
+RES 200 GET /api/results/7f90eb56ecf043349caec183deb1438c ct=image/png bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+RES 200 GET /api/results/7f90eb56ecf043349caec183deb1438c ct=image/png bytes=2113148 sha256=e146f25a8ff129675aa0896b09f13ec58ee13a182e21e69f4a6483f0329a9712
+POST /api/swap count total: 1
