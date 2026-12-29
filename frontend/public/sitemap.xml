@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Relative paths: domain pending. Replace with absolute URLs only after the domain is confirmed. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc></url>
-  <url><loc>/privacy</loc></url>
-  <url><loc>/terms</loc></url>
+  <url>
+    <loc>https://clothesswap.online/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://clothesswap.online/privacy</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://clothesswap.online/terms</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
 </urlset>
