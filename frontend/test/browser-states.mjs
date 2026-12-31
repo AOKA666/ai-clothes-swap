@@ -18,6 +18,8 @@ const ok = (c, n, extra = "") => { if (c) { pass++; console.log("PASS", n); } el
 
 const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox"] });
 
+const analyticsRequests = [];
+
 async function newPage(vp) {
   const page = await browser.newPage();
   await page.setViewport(vp);
@@ -50,8 +52,20 @@ const viewports = { desktop: { width: 1280, height: 900 }, mobile: { width: 390,
 for (const [vpName, vp] of Object.entries(viewports)) {
   console.log("--- viewport", vpName);
   const page = await newPage(vp); let flip = false;
+  page.on("request", (request) => {
+    const url = request.url();
+    if (url.includes("googletagmanager.com/gtag/js?id=G-WM7JRPF0FR") || url.includes("clarity.ms/tag/100fagnu18c") || url.includes("plausible.shipsolo.io/js/script.js")) {
+      analyticsRequests.push(url);
+    }
+  });
   await page.goto(BASE + "/", { waitUntil: "networkidle0" });
   ok((await stateName(page)) === "empty", vpName + " empty state");
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("shipsite:analytics-consent", { detail: true })));
+  await page.waitForFunction(() => document.getElementById("ga4-script") && document.getElementById("clarity-script") && document.getElementById("plausible-script"), { timeout: 5000 });
+  const loadedSources = await page.evaluate(() => ["ga4-script", "clarity-script", "plausible-script"].map((id) => document.getElementById(id).src));
+  ok(loadedSources.includes("https://www.googletagmanager.com/gtag/js?id=G-WM7JRPF0FR"), vpName + " GA4 script loaded after consent");
+  ok(loadedSources.includes("https://www.clarity.ms/tag/100fagnu18c"), vpName + " Clarity script loaded after consent");
+  ok(loadedSources.includes("https://plausible.shipsolo.io/js/script.js"), vpName + " Plausible script loaded after consent");
   ok((await statusText(page)) === "Add your photo and an outfit image to continue.", vpName + " empty status copy");
   ok(await page.$eval("#consent", (e) => !e.checked), vpName + " consent unchecked by default");
   ok(await page.$eval(".action .btn-primary", (e) => e.disabled), vpName + " Swap disabled when empty");
@@ -74,13 +88,16 @@ for (const [vpName, vp] of Object.entries(viewports)) {
   await page.screenshot({ path: path.join(shots, "home-both-selected-consent-unchecked-" + vpName + ".png") });
 
   await page.click("#consent");
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("shipsite:analytics-consent", { detail: true })));
   ok((await statusText(page)) === "Ready. Select Swap clothes.", vpName + " ready");
   ok(await page.$eval(".action .btn-primary", (e) => !e.disabled), vpName + " Swap enabled when ready");
   await page.screenshot({ path: path.join(shots, "home-ready-consent-checked-" + vpName + ".png") });
 
   // Real backend: IMAGE_GEN_API_KEY not configured -> service unavailable, no result image.
   const respP = page.waitForResponse((r) => r.url().includes("/api/swap") && r.request().method() === "POST");
+  const clientEventsP = page.waitForFunction(() => (window.__acsEvents || []).some((entry) => entry.event === "swap_click"), { timeout: 5000 });
   await page.click(".action .btn-primary");
+  await clientEventsP;
   const resp = await respP;
   const body = await resp.json();
   ok(resp.status() === 503 && body.error_code === "generation_not_configured" && body.status === "unavailable", vpName + " backend returns 503 generation_not_configured", JSON.stringify(body));
@@ -89,6 +106,9 @@ for (const [vpName, vp] of Object.entries(viewports)) {
   ok((await page.$$(".result-image")).length === 0, vpName + " no result image shown when unavailable");
   ok((await page.$$eval(".frame-msg span", (e) => e.map((x) => x.textContent))).includes("No result image"), vpName + " No result image label");
   await page.screenshot({ path: path.join(shots, "home-service-unavailable-" + vpName + ".png") });
+  const clientEventNames = await page.evaluate(() => (window.__acsEvents || []).map((entry) => entry.event));
+  ok(clientEventNames.includes("upload_person") && clientEventNames.includes("upload_outfit"), vpName + " client upload events recorded", clientEventNames.join(","));
+  ok(clientEventNames.includes("swap_click"), vpName + " client generate event recorded", clientEventNames.join(","));
 
   // Mocked API error codes (test browser only) for states the backend cannot emit yet.
   for (const [code, st, copy, shot] of [
