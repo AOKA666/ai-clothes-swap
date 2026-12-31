@@ -40,6 +40,23 @@ for (const p of ["/robots.txt", "/sitemap.xml", "/styles.css", "/app.js", "/asse
   ok(/noindex/.test(r.headers.get("x-robots-tag") || ""), "health has X-Robots-Tag noindex");
 }
 
+// site events
+{
+  const before = await fetch(BASE + "/api/_site/events");
+  const beforeBody = await before.json().catch(() => null);
+  ok(before.status === 200 && beforeBody && Array.isArray(beforeBody.events), "GET /api/_site/events -> 200 JSON event list", JSON.stringify(beforeBody));
+  const posted = await fetch(BASE + "/api/_site/events", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-shipsite-qa-visit": "1" },
+    body: JSON.stringify({ name: "upload_person", path: "/", props: { source: "api-check", probe: 1 }, sid: "" })
+  });
+  const postedBody = await posted.json().catch(() => null);
+  ok(posted.status === 201 && postedBody && postedBody.status === "ok" && postedBody.event && postedBody.event.name === "upload_person", "POST /api/_site/events records upload event", JSON.stringify(postedBody));
+  const after = await fetch(BASE + "/api/_site/events");
+  const afterBody = await after.json().catch(() => null);
+  ok(after.status === 200 && afterBody && Array.isArray(afterBody.events) && afterBody.events.some((event) => event.name === "upload_person" && event.props && event.props.source === "api-check"), "GET /api/_site/events returns recorded upload event", JSON.stringify(afterBody));
+}
+
 // swap validation
 {
   let { r, body } = await swap({ person_image: png("a.png"), outfit_image: png("b.png") });

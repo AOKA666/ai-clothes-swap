@@ -66,7 +66,24 @@ ok(JSON.stringify(ld(pages.privacy)[0]) === JSON.stringify(src[1]) && ld(pages.p
 ok(JSON.stringify(ld(pages.terms)[0]) === JSON.stringify(src[2]) && ld(pages.terms)[0]["@type"] === "WebPage", "terms: WebPage JSON-LD");
 ok(ld(pages.nf).length === 0, "404: no JSON-LD");
 
-// 4. frozen copy present verbatim
+// 4. analytics integration and privacy disclosures
+const analyticsSources = [
+  "https://www.googletagmanager.com/gtag/js?id=G-WM7JRPF0FR",
+  "https://www.clarity.ms/tag/100fagnu18c",
+  "https://plausible.shipsolo.io/js/script.js"
+];
+for (const source of analyticsSources) {
+  ok(pages.home.includes(source), "home: analytics script source present: " + source);
+}
+ok(pages.home.includes('window.gtag("config", "G-WM7JRPF0FR")'), "home: GA4 measurement ID configured");
+for (const service of ["Google Analytics 4", "Microsoft Clarity", "Plausible"]) {
+  ok(pages.privacy.includes(service), "privacy: discloses " + service);
+}
+ok(!/No analytics provider is enabled|Analytics provider[^<]*Not enabled|Not enabled/i.test(pages.privacy), "privacy: no stale analytics-provider wording");
+ok(/Google Analytics 4, Microsoft Clarity, Plausible, and the Site event interface start collecting analytics data only after you consent/i.test(pages.privacy), "privacy: consent-gated analytics disclosure present");
+ok(!/no analytics provider selected/i.test(app), "app: no stale analytics-provider comment");
+
+// 5. frozen copy present verbatim
 const homeText = text(pages.home);
 const frozen = [
   "AI Clothes Swap",
@@ -80,6 +97,10 @@ const frozen = [
 ];
 for (const f of frozen) ok(homeText.includes(f), 'home: frozen copy "' + f.slice(0, 48) + '"');
 ok(pages.home.includes("<title>AI Clothes Swap: Swap the Outfit in a Photo</title>"), "home: frozen title");
+ok(pages.home.includes('<meta name="description" content="Use this AI clothes swap tool to upload a person photo and an outfit photo, then generate one image with the outfit changed. Adults 18+ only.">'), "home: frozen meta description");
+ok(pages.home.includes("<h1>AI Clothes Swap</h1>"), "home: frozen H1");
+ok(pages.home.includes('<link rel="canonical" href="/">'), "home: frozen canonical");
+ok(pages.home.includes('<p><a href="/">换装</a></p>'), "home: clothes-swap internal link preserved");
 ok(pages.privacy.includes("<title>Privacy Policy | AI Clothes Swap</title>"), "privacy: frozen title");
 ok(pages.terms.includes("<title>Terms of Service | AI Clothes Swap</title>"), "terms: frozen title");
 
@@ -92,7 +113,7 @@ for (const s of statusStrings) {
   ok(app.includes(s) || homeText.includes(s), 'status copy present: "' + s.slice(0, 60) + '"');
 }
 
-// 5. legal body equals compliance sources (text-level, line by line)
+// 6. legal body equals compliance sources (text-level, line by line)
 function mdLines(p) {
   return read(p).split("\n").map((l) => l.trim()).filter(Boolean)
     .map((l) => l.replace(/^#{1,6}\s+/, "").replace(/^>\s?/, "").replace(/^[-*]\s+/, "").replace(/^\d+\.\s+/, ""))
@@ -111,25 +132,25 @@ ok(pages.terms.includes('id="acceptable-use"'), "terms: #acceptable-use appendix
 ok(/will be published once a domain is confirmed/.test(pages.privacy) && /will be published once a domain is confirmed/.test(pages.terms), "legal: contact deferred until domain confirmed");
 ok(!/\[[^\]]*\]/.test(pages.privacy.replace(/<script[\s\S]*?<\/script>/g,"")) , "privacy: no square-bracket placeholders");
 
-// 6. consent default unchecked, required
+// 7. consent default unchecked, required
 const cb = pages.home.match(/<input type="checkbox" id="consent"[^>]*>/)[0];
 ok(!/checked/.test(cb) && /aria-required="true"/.test(cb), "home: consent unchecked by default and aria-required");
 ok(/<button type="submit" class="btn btn-primary btn-lg" aria-disabled="true" disabled>Swap clothes<\/button>/.test(pages.home), "home: Swap clothes disabled initially");
 
-// 7. no sample images shipped
+// 8. no sample images shipped
 const files = [];
 (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); e.isDirectory() ? walk(p) : files.push(p); } })(pub);
 const imgs = files.filter((f) => /\.(png|jpe?g|webp|gif|avif|svg)$/i.test(f));
 ok(imgs.length === 0, "no image files in public/", imgs.join(","));
 ok(!/<img/i.test(Object.values(pages).join("")), "no <img> in static HTML");
 
-// 8. sitemap / robots
+// 9. sitemap / robots
 const sm = read(path.join(pub, "sitemap.xml"));
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 ok(JSON.stringify(locs) === JSON.stringify(["/", "/privacy", "/terms"]), "sitemap lists only /, /privacy, /terms", locs.join(","));
 ok(fs.existsSync(path.join(pub, "robots.txt")), "robots.txt exists");
 
-// 9. design auxiliary labels kept
+// 10. design auxiliary labels kept
 for (const l of ["Appears after you upload", "Appears after generation", "Input · two images", "Output · before / after", "Section 01", "Skip to content"]) ok(pages.home.includes(l), "design label kept: " + l);
 for (const l of ["Selected", "No result image"]) ok(app.includes(l) || pages.home.includes(l), "design label kept: " + l);
 
