@@ -1,6 +1,6 @@
-# Local-only configuration for the ai clothes swap pipeline. Not deployed.
-# No account_id, no routes, no custom domain. Secrets are never written here.
-name = "ai-clothes-swap-pipeline-local"
+# Deployment configuration for the ai clothes swap pipeline.
+# Secrets are never written here.
+name = "ai-clothes-swap"
 main = "src/index.js"
 compatibility_date = "2026-06-01"
 workers_dev = false
