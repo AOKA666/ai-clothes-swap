@@ -430,10 +430,23 @@ function handleHealth(env) {
   return json({ generation_configured: generationConfigured(env) });
 }
 
+const PRODUCTION_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com",
+  "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'self'"
+].join("; ");
+
 async function servePage(env, path, status = 200) {
   const res = await env.ASSETS.fetch(new Request("https://assets.local" + path));
   const headers = new Headers(res.headers);
   if (status === 404) headers.set("x-robots-tag", "noindex");
+  if (!headers.has("content-security-policy")) headers.set("content-security-policy", PRODUCTION_CSP);
   return new Response(res.body, { status, headers });
 }
 
