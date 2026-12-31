@@ -160,8 +160,27 @@ async function persistResult(env, id, bytes, mime) { const stub = env[JOB_STORE]
 async function handleJob(jobId, env) { const job = await loadJob(env, jobId); if (!job) return json({ status: "failed", error_code: "not_found", message: MESSAGES.not_found }, 404); const body = { job_id: job.job_id, status: job.status, result_url: job.result_url, error_code: job.error_code }; if (job.status === "failed" && job.error_code) { body.message = MESSAGES[job.error_code] || "Request failed."; return json(body, HTTP[job.error_code] || 502); } return json(body); }
 async function handleResult(id, env) { const stub = env[JOB_STORE].get(env[JOB_STORE].idFromName("result:" + id)); const res = await stub.fetch("https://job-store.internal/result"); if (!res.ok) return new Response("Not found", { status: 404, headers: apiHeaders({ "content-type": "text/plain; charset=utf-8" }) }); return new Response(res.body, { status: 200, headers: apiHeaders({ "content-type": res.headers.get("x-result-mime") || "application/octet-stream" }) }); }
 function handleHealth(env) { return json({ generation_configured: generationConfigured(env) }); }
-async function servePage(env, path, status = 200) { const res = await env.ASSETS.fetch(new Request("https://assets.local" + path)); const headers = new Headers(res.headers); if (status === 404) headers.set("x-robots-tag", "noindex"); return new Response(res.body, { status, headers }); }
-async function serveStatic(request, env, pathname) { let p = pathname; if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1); if (p === "/" || p === "/index.html") return servePage(env, "/index.html"); if (p === "/privacy" || p === "/privacy.html") return servePage(env, "/privacy.html"); if (p === "/terms" || p === "/terms.html") return servePage(env, "/terms.html"); if (p === "/robots.txt" || p === "/sitemap.xml" || p === "/styles.css" || p === "/tokens.css" || p === "/app.js" || /^\/assets\/fonts\/[A-Za-z0-9-]+\.ttf$/.test(p)) { const res = await env.ASSETS.fetch(new Request("https://assets.local" + p)); if (res.status === 404) return notFoundPage(env); return res; } return notFoundPage(env); }
+const GA4_SCRIPT_SOURCE = "https://www.googletagmanager.com/gtag/js?id=G-WM7JRPF0FR";
+const GA4_COLLECTION_SOURCE = "https://www.google-analytics.com";
+const GA4_REPORTING_SOURCE = "https://region1.google-analytics.com";
+
+function productionCsp() {
+  return [
+    "default-src 'self'",
+    "script-src 'self' " + GA4_SCRIPT_SOURCE,
+    "connect-src 'self' " + GA4_COLLECTION_SOURCE + " " + GA4_REPORTING_SOURCE,
+    "img-src 'self' data: blob: " + GA4_COLLECTION_SOURCE + " " + GA4_REPORTING_SOURCE,
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'"
+  ].join("; ");
+}
+
+async function servePage(env, path, status = 200) { const res = await env.ASSETS.fetch(new Request("https://assets.local" + path)); const headers = new Headers(res.headers); if (status === 404) headers.set("x-robots-tag", "noindex"); if (env.ENVIRONMENT === "production") headers.set("content-security-policy", productionCsp()); return new Response(res.body, { status, headers }); }
+async function serveStatic(request, env, pathname) { let p = pathname; if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1); if (p === "/" || p === "/index.html") return servePage(env, "/index.html"); if (p === "/privacy" || p === "/privacy.html") return servePage(env, "/privacy.html"); if (p === "/terms" || p === "/terms.html") return servePage(env, "/terms.html"); if (p === "/robots.txt" || p === "/sitemap.xml" || p === "/styles.css" || p === "/tokens.css" || p === "/app.js" || /^\/assets\/fonts\/[A-Za-z0-9-]+\.ttf$/.test(p)) { const res = await env.ASSETS.fetch(new Request("https://assets.local" + p)); if (res.status === 404) return notFoundPage(env); const headers = new Headers(res.headers); if (env.ENVIRONMENT === "production") headers.set("content-security-policy", productionCsp()); return new Response(res.body, { status: res.status, headers }); } return notFoundPage(env); }
 async function notFoundPage(env) { const res = await env.ASSETS.fetch(new Request("https://assets.local/404.html")); return new Response(res.body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" } }); }
 
 export default { async fetch(request, env, ctx) { const url = new URL(request.url); const pathname = url.pathname; const method = request.method.toUpperCase(); if (pathname === "/api" || pathname.startsWith("/api/")) { if (pathname === "/api/swap") { if (method !== "POST") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "POST" }); return handleSwap(request, env, ctx); } let m = pathname.match(/^\/api\/swap\/([A-Za-z0-9_-]{1,64})$/); if (m) { if (method !== "GET") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "GET" }); return handleJob(m[1], env); } m = pathname.match(/^\/api\/results\/([A-Za-z0-9_-]{1,64})$/); if (m) { if (method !== "GET") return new Response("Method not allowed", { status: 405, headers: apiHeaders({ allow: "GET" }) }); return handleResult(m[1], env); } if (pathname === "/api/health") { if (method !== "GET") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "GET" }); return handleHealth(env); } return json({ status: "failed", error_code: "not_found", message: MESSAGES.not_found }, 404); } if (method !== "GET" && method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD" } }); return serveStatic(request, env, pathname); } };
