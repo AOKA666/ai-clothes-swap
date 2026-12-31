@@ -110,6 +110,8 @@
 <h1>AI Clothes Swap</h1>
 <p class="subhead">Upload two images and preview a new outfit on the same person.</p>
 <p class="limit-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Changes clothing only. For adults 18+.</p>
+<p class="subhead">Upload a photo of a person and a photo of an outfit. Get one AI-generated image of that person wearing that outfit.</p>
+<p class="limit-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Changes clothing only. For adults 18+.</p>
 <p>Ready to try it? <a href="#tool">swap the outfit in your photo</a>.</p>
 <p><a href="/">换装</a></p>
 </div>
@@ -151,67 +153,51 @@
 </form>
 </div>
 
-<section class="section wrap" id="swap-tool">
-<div class="section-head"><span class="mono">Section 01</span><h2>AI clothes swap tool</h2></div>
-<p>Use the <a href="#tool">AI clothes swap tool above</a> to add an outfit to a person photo. Your images stay in the tool while you upload both inputs, and the generated answer appears below the form.</p>
-</section>
+<section class="section wrap answer-guide" id="swap-tool" aria-labelledby="answer-guide-title">
+<div class="section-head"><span class="mono">Clothes swap guide</span><h2 id="answer-guide-title">What does this AI clothes swap tool do?</h2></div>
+<p>Upload one person photo and one clothing photo to generate one AI clothes swap result. The result keeps the person's face and body, with only the clothing changed.</p>
 
-<section class="section wrap" id="two-inputs">
-<div class="section-head"><span class="mono">Section 02</span><h2>Two ways to provide the outfit</h2></div>
-<div class="steps">
-<div class="step"><h3>Clothing image</h3><p>Upload the garment as a flat lay or product photo. This is the best choice when you want the AI to copy a specific color, print, or cut.</p></div>
-<div class="step"><h3>One-sentence description</h3><p>Describe the outfit in a sentence for your own reference, then pair it with a clothing image when you run the tool. The current tool generates from the two uploaded images, not text alone.</p></div>
+<div class="answer-example" id="flat-lay-example">
+<h3>Example 1: person photo + flat-lay clothing photo</h3>
+<p>Use a full-body person photo as the original and a flat-lay clothing photo as the outfit reference. The example keeps the same person and changes the clothing.</p>
+<div class="example-comparison">
+<div class="example-frame"><span class="frame-label">Original photo</span><div class="example-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="6.5" r="3"/><path d="M5.5 20v-2.5a6.5 6.5 0 0 1 13 0V20"/><path d="M9 13.5 12 16l3-2.5"/></svg><span>Person photo</span></div></div>
+<div class="example-frame"><span class="frame-label">Result</span><div class="example-placeholder result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7.2a1.8 1.8 0 1 1 1.8-1.8"/><path d="M12 7.2v1.6L3.8 14.6a1.4 1.4 0 0 0 .8 2.6h14.8a1.4 1.4 0 0 0 .8-2.6L12 8.8"/></svg><span>Clothes swap result</span></div></div>
 </div>
-</section>
-
-<section class="section wrap" id="three-uses">
-<div class="section-head"><span class="mono">Section 03</span><h2>Three ways to use an AI clothes swap</h2></div>
-<div class="steps">
-<div class="step"><h3>Swap two outfit photos</h3><p>Compare one look with another while keeping the same person, pose, and setting.</p></div>
-<div class="step"><h3>Try a product on a model</h3><p>Place a catalog garment on a person photo to preview how its color and silhouette may look.</p></div>
-<div class="step"><h3>Plan an occasion outfit</h3><p>Preview a suit, dress, or coordinated look for work, travel, or an event before choosing what to wear.</p></div>
+<p class="example-note">Example inputs are editable below. Use these as a reference for your own person photo and flat-lay clothing photo.</p>
 </div>
-</section>
 
-<section class="section wrap" id="editable-example">
-<div class="section-head"><span class="mono">Section 04</span><h2>Editable clothes swap example</h2></div>
-<p>Edit the sample inputs below to match your own photos, then <a href="#tool">open the AI clothes swap tool</a> and upload those images. The example uses the real person and flat-lay assets available on this site.</p>
-<div class="steps">
-<div class="step"><label for="example-person"><strong>Your photo</strong></label><input id="example-person" class="example-input" type="text" value="person-photo.jpg" aria-label="Editable person photo filename"><p>Replace this with the filename of your person photo.</p></div>
-<div class="step"><label for="example-outfit"><strong>Outfit image</strong></label><input id="example-outfit" class="example-input" type="text" value="flat-lay-outfit.jpg" aria-label="Editable outfit image filename"><p>Replace this with the filename of your clothing image.</p></div>
+<div class="answer-example" id="worn-outfit-example">
+<h3>Example 2: person photo + person wearing the outfit</h3>
+<p>When the second photo shows a person wearing a jacket, use that reference to replace only that jacket on the person in the first photo. The face, body, pose, and background stay as they are in the original photo.</p>
+<div class="example-comparison">
+<div class="example-frame"><span class="frame-label">Original photo</span><div class="example-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="6.5" r="3"/><path d="M5.5 20v-2.5a6.5 6.5 0 0 1 13 0V20"/><path d="M9 13.5 12 16l3-2.5"/></svg><span>Person photo</span></div></div>
+<div class="example-frame"><span class="frame-label">Result</span><div class="example-placeholder result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="6.5" r="3"/><path d="M5.5 20v-2.5a6.5 6.5 0 0 1 13 0V20"/><path d="M9 13.5 12 16l3-2.5"/></svg><span>Only the jacket changes</span></div></div>
 </div>
-</section>
+</div>
 
-<section class="section wrap" id="result-limits">
-<div class="section-head"><span class="mono">Section 05</span><h2>What the result can and cannot show</h2></div>
+<div class="answer-example" id="result-limits">
+<h3>What the result keeps, and what may change</h3>
+<p>The face and body stay the same in the result, and the pose is intended to stay unchanged. Size, fit, cut, fabric texture, print, pattern, and logos are not guaranteed to match the reference image.</p>
+</div>
+
+<div class="answer-example" id="photo-tips">
+<h3>How to choose a clothing photo for your goal</h3>
 <div class="tips">
-<div class="good"><h3>What it can show</h3><ul>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>A preview of the clothing on the same person.</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>General color, cut, and style changes.</li>
-</ul></div>
-<div class="limits"><h3>What it cannot guarantee</h3><ul>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Exact sizing, fit, texture, logos, or final product color.</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Changes to a face, identity, body, or background.</li>
-</ul></div>
+<div class="good"><h3>Try-on preview</h3><p>Use a clear person photo of the person you want to dress. This gives the tool the clearest view of the body and the clothing area to change.</p></div>
+<div class="good"><h3>Flat-lay product image</h3><p>Use a flat-lay or product photo when you want to preview a specific garment, color, or print on the person.</p></div>
+<div class="good"><h3>Someone else's street-style photo</h3><p>Use a street-style photo of the outfit when you want to borrow its overall look. Make sure the garment is visible and you have permission to use the photo.</p></div>
 </div>
-</section>
-
-<section class="section wrap" id="photo-tips">
-<div class="section-head"><span class="mono">Section 06</span><h2>Photo preparation tips</h2></div>
-<div class="tips">
-<div class="good"><h3>Prepare a clear person photo</h3><ul>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Use even light, a front-facing pose, and a visible upper body.</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Avoid blur, strong shadows, and cropped or hidden clothing.</li>
-</ul></div>
-<div class="limits"><h3>Prepare a useful clothing image</h3><ul>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Use a flat lay with the whole garment visible.</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Keep hands, bags, and other objects from covering the fabric.</li>
-</ul></div>
 </div>
-</section>
 
-<section class="section wrap" id="faq">
-<div class="section-head"><span class="mono">Section 07</span><h2>AI clothes swap FAQ</h2></div>
+<div class="answer-example" id="upload-notice">
+<h3>Before you upload</h3>
+<p>Upload only your own photo, or a photo of an adult who has given permission. Everyone shown must be 18 or older. Do not upload nude or sexual images, and do not use the tool to create them.</p>
+<p>Your images are sent to a third-party AI generation provider to create the result. They are kept only as long as needed to process your request and deliver the result, then deleted. See the <a href="/privacy">Privacy Policy</a> and full rules in the <a href="/terms#acceptable-use">Acceptable Use</a>.</p>
+</div>
+
+<div class="answer-example" id="faq">
+<h3>AI clothes swap FAQ</h3>
 <div class="faq">
 <details open><summary><span>What does this AI clothes swap tool do?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">It generates one image of a person wearing a different outfit. You upload a photo of the person and a photo of the outfit, and the tool creates an AI-generated preview with the clothing changed.</p></details>
 <details open><summary><span>Do I need to upload two images?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">Yes. You need both a person photo (Your photo) and an outfit image. If one is missing, Swap clothes stays unavailable.</p></details>
@@ -221,7 +207,23 @@
 <details><summary><span>How are my photos handled?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">Your images are used only to generate the result you asked for. They are sent to a third-party AI image generation provider to create the result, and they are kept only as long as needed to process your request and deliver it, then deleted. We do not use your uploaded images or results to train our own models. Details are in the Privacy Policy.</p></details>
 <details><summary><span>Why is Swap clothes unavailable?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">Swap clothes stays unavailable until both images are uploaded and the confirmation box is checked. The confirmation is required and is not checked by default.</p></details>
 <details><summary><span>What happens if the swap fails or is unavailable?</span><span class="pm" aria-hidden="true"></span></summary><p class="a">You see an error or a "temporarily unavailable" message, and you can try again later. The tool does not show a sample image or any other image in place of your result.</p></details>
-</div></section>
+</div></div>
+
+<div class="answer-example answer-cta">
+<h3>Open the AI clothes swap tool</h3>
+<p>Upload a person photo and a clothing photo, confirm the upload notice, then generate your result.</p>
+<a class="btn btn-secondary" href="#tool">Return to the AI clothes swap tool</a>
+</div>
+</section>
+
+<section class="section wrap" id="editable-example">
+<div class="section-head"><span class="mono">Editable example inputs</span><h2>Real, editable clothes swap examples</h2></div>
+<p>Edit the real example inputs below to match your own photos, then <a href="#tool">open the AI clothes swap tool</a> and upload those images. The example uses the real person and flat-lay assets available on this site.</p>
+<div class="steps">
+<div class="step"><label for="example-person"><strong>Your photo</strong></label><input id="example-person" class="example-input" type="text" value="person-photo.jpg" aria-label="Editable person photo filename"><p>Replace this with the filename of your person photo.</p></div>
+<div class="step"><label for="example-outfit"><strong>Outfit image</strong></label><input id="example-outfit" class="example-input" type="text" value="flat-lay-outfit.jpg" aria-label="Editable outfit image filename"><p>Replace this with the filename of your clothing image.</p></div>
+</div>
+</section>
 
 <section class="section wrap" id="pricing">
 <div class="section-head"><span class="mono">Pricing</span><h2>Plans and pricing</h2></div>
