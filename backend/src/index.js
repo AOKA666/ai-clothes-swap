@@ -7,6 +7,17 @@
 const ALLOWED_MIME = ["image/jpeg", "image/png", "image/webp"];
 const ENGINEERING_GUARD_MAX_REQUEST_BYTES = 100 * 1024 * 1024;
 const JOB_STORE = "SWAP_JOB_STORE";
+const SITE_EVENT_STORE = "SITE_EVENT_STORE";
+const SITE_EVENTS_MAX = 500;
+const SITE_EVENT_MAX_BODY_BYTES = 16 * 1024;
+const SITE_EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const SITE_EVENT_PATH_RE = /^\/[A-Za-z0-9\-._~!const JOB_STORE = "SWAP_JOB_STORE";
+'()*+,;=:@%/?#\[\]]*$/;
+const SITE_EVENT_SID_RE = /^[a-f0-9]{16}$/;
+const SITE_EVENT_FORBIDDEN_NAMES = new Set([
+  "checkout_started", "checkout_completed", "purchase", "refund",
+  "paid_task", "checkout_error", "checkout_expired", "payment_failed"
+]);
 
 const MESSAGES = {
   missing_person_image: "Person image is required.",
@@ -54,6 +65,61 @@ function fail(error_code, job_id) {
 
 function nonEmpty(v) { return typeof v === "string" && v.trim().length > 0; }
 function newId() { return crypto.randomUUID().replace(/-/g, ""); }
+function newEventId() { return "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16); }
+function safeJson(value, fallback) { try { return JSON.stringify(value); } catch { return fallback; } }
+
+function siteEventStore(env) {
+  if (!env || !env[SITE_EVENT_STORE]) return null;
+  return env[SITE_EVENT_STORE].get(env[SITE_EVENT_STORE].idFromName("events"));
+}
+
+function sanitizeEventProps(props) {
+  if (!props || typeof props !== "object" || Array.isArray(props)) return {};
+  const out = {};
+  for (const [key, value] of Object.entries(props).slice(0, 12)) {
+    if (!/^[a-z][a-z0-9_]{0,39}$/.test(key)) continue;
+    if (typeof value === "string") {
+      if (value.length <= 120) out[key] = value;
+    } else if (typeof value === "number") {
+      if (Number.isFinite(value)) out[key] = value;
+    } else if (typeof value === "boolean") {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+function validateSiteEvent(payload) {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return { error: "invalid_event" };
+  const name = typeof payload.name === "string" ? payload.name.trim() : "";
+  if (!SITE_EVENT_NAME_RE.test(name) || SITE_EVENT_FORBIDDEN_NAMES.has(name)) return { error: "invalid_event_name" };
+  const path = typeof payload.path === "string" ? payload.path : "/";
+  if (!SITE_EVENT_PATH_RE.test(path) || path.length > 200) return { error: "invalid_event_path" };
+  if (payload.sid !== undefined && payload.sid !== null && payload.sid !== "" && !(typeof payload.sid === "string" && SITE_EVENT_SID_RE.test(payload.sid))) return { error: "invalid_event_sid" };
+  const props = sanitizeEventProps(payload.props);
+  const sid = typeof payload.sid === "string" && SITE_EVENT_SID_RE.test(payload.sid) ? payload.sid : "";
+  return { value: { id: newEventId(), name, path, props, occurred_at: new Date().toISOString(), sid } };
+}
+
+async function handleSiteEvents(request, env) {
+  const method = request.method.toUpperCase();
+  const stub = siteEventStore(env);
+  if (!stub) return json({ status: "failed", error_code: "events_unavailable", message: "Event storage is unavailable." }, 503);
+  if (method === "GET") {
+    const res = await stub.fetch("https://site-events.internal/list");
+    const body = await res.json().catch(() => ({ events: [] }));
+    return json({ status: "ok", events: Array.isArray(body.events) ? body.events : [] });
+  }
+  if (method !== "POST") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "GET, POST" });
+  const len = Number(request.headers.get("content-length") || 0);
+  if (len > SITE_EVENT_MAX_BODY_BYTES) return json({ status: "failed", error_code: "event_too_large", message: "Event payload is too large." }, 413);
+  let payload; try { payload = await request.json(); } catch { return json({ status: "failed", error_code: "invalid_event", message: "Invalid event payload." }, 400); }
+  const validated = validateSiteEvent(payload);
+  if (validated.error) return json({ status: "failed", error_code: validated.error, message: "Invalid event payload." }, 400);
+  const res = await stub.fetch("https://site-events.internal/put", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(validated.value) });
+  if (!res.ok) return json({ status: "failed", error_code: "event_storage_failed", message: "Event could not be stored." }, 502);
+  return json({ status: "ok", event: validated.value }, 201);
+}
 function bytesToBase64(bytes) { let bin = ""; const chunk = 0x8000; for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk)); return btoa(bin); }
 function base64ToBytes(b64) { try { const bin = atob(String(b64).replace(/\s+/g, "")); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; } catch { return null; } }
 
@@ -155,6 +221,13 @@ async function finishJob(env, job_id, person, outfit) {
   if (outcome.ok) { const result_id = newId(); job.status = "succeeded"; job.result_key = result_id; job.result_url = "/api/results/" + result_id; job.error_code = null; await persistResult(env, result_id, outcome.img.bytes, outcome.img.mime); } else { job.status = "failed"; job.result_url = null; job.error_code = outcome.error_code || "generation_failed"; }
   await persistJob(env, job);
   console.log(JSON.stringify({ event: "swap_job_finished", job_id, status: job.status, error_code: job.error_code, elapsed_ms: job.elapsed_ms, attempts: job.attempts }));
+  if (job.status === "succeeded") {
+    const stub = siteEventStore(env);
+    if (stub) {
+      const siteEvent = { id: newEventId(), name: "swap_success", path: "/", props: { source: "backend" }, occurred_at: new Date().toISOString(), sid: "" };
+      await stub.fetch("https://site-events.internal/put", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(siteEvent) });
+    }
+  }
 }
 async function persistResult(env, id, bytes, mime) { const stub = env[JOB_STORE].get(env[JOB_STORE].idFromName("result:" + id)); await stub.fetch("https://job-store.internal/result", { method: "PUT", headers: { "content-type": "application/octet-stream", "x-result-mime": mime }, body: bytes }); }
 async function handleJob(jobId, env) { const job = await loadJob(env, jobId); if (!job) return json({ status: "failed", error_code: "not_found", message: MESSAGES.not_found }, 404); const body = { job_id: job.job_id, status: job.status, result_url: job.result_url, error_code: job.error_code }; if (job.status === "failed" && job.error_code) { body.message = MESSAGES[job.error_code] || "Request failed."; return json(body, HTTP[job.error_code] || 502); } return json(body); }
@@ -183,7 +256,28 @@ async function servePage(env, path, status = 200) { const res = await env.ASSETS
 async function serveStatic(request, env, pathname) { let p = pathname; if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1); if (p === "/" || p === "/index.html") return servePage(env, "/index.html"); if (p === "/privacy" || p === "/privacy.html") return servePage(env, "/privacy.html"); if (p === "/terms" || p === "/terms.html") return servePage(env, "/terms.html"); if (p === "/robots.txt" || p === "/sitemap.xml" || p === "/styles.css" || p === "/tokens.css" || p === "/app.js" || /^\/assets\/fonts\/[A-Za-z0-9-]+\.ttf$/.test(p)) { const res = await env.ASSETS.fetch(new Request("https://assets.local" + p)); if (res.status === 404) return notFoundPage(env); const headers = new Headers(res.headers); if (env.ENVIRONMENT === "production") headers.set("content-security-policy", productionCsp()); return new Response(res.body, { status: res.status, headers }); } return notFoundPage(env); }
 async function notFoundPage(env) { const res = await env.ASSETS.fetch(new Request("https://assets.local/404.html")); return new Response(res.body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" } }); }
 
-export default { async fetch(request, env, ctx) { const url = new URL(request.url); const pathname = url.pathname; const method = request.method.toUpperCase(); if (pathname === "/api" || pathname.startsWith("/api/")) { if (pathname === "/api/swap") { if (method !== "POST") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "POST" }); return handleSwap(request, env, ctx); } let m = pathname.match(/^\/api\/swap\/([A-Za-z0-9_-]{1,64})$/); if (m) { if (method !== "GET") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "GET" }); return handleJob(m[1], env); } m = pathname.match(/^\/api\/results\/([A-Za-z0-9_-]{1,64})$/); if (m) { if (method !== "GET") return new Response("Method not allowed", { status: 405, headers: apiHeaders({ allow: "GET" }) }); return handleResult(m[1], env); } if (pathname === "/api/health") { if (method !== "GET") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "GET" }); return handleHealth(env); } return json({ status: "failed", error_code: "not_found", message: MESSAGES.not_found }, 404); } if (method !== "GET" && method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD" } }); return serveStatic(request, env, pathname); } };
+export default { async fetch(request, env, ctx) { const url = new URL(request.url); const pathname = url.pathname; const method = request.method.toUpperCase(); if (pathname === "/api" || pathname.startsWith("/api/")) { if (pathname === "/api/_site/events") return handleSiteEvents(request, env); if (pathname === "/api/swap") { if (method !== "POST") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "POST" }); return handleSwap(request, env, ctx); } let m = pathname.match(/^\/api\/swap\/([A-Za-z0-9_-]{1,64})$/); if (m) { if (method !== "GET") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "GET" }); return handleJob(m[1], env); } m = pathname.match(/^\/api\/results\/([A-Za-z0-9_-]{1,64})$/); if (m) { if (method !== "GET") return new Response("Method not allowed", { status: 405, headers: apiHeaders({ allow: "GET" }) }); return handleResult(m[1], env); } if (pathname === "/api/health") { if (method !== "GET") return json({ status: "failed", error_code: "method_not_allowed", message: MESSAGES.method_not_allowed }, 405, { allow: "GET" }); return handleHealth(env); } return json({ status: "failed", error_code: "not_found", message: MESSAGES.not_found }, 404); } if (method !== "GET" && method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD" } }); return serveStatic(request, env, pathname); } };
+
+export class SiteEventStore {
+  constructor(state) { this.state = state; }
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === "/put" && request.method === "POST") {
+      const event = await request.json();
+      const events = await this.state.storage.get("events");
+      const list = Array.isArray(events) ? events : [];
+      list.push(event);
+      while (list.length > SITE_EVENTS_MAX) list.shift();
+      await this.state.storage.put("events", list);
+      return new Response("ok");
+    }
+    if (url.pathname === "/list" && request.method === "GET") {
+      const events = await this.state.storage.get("events");
+      return json({ events: Array.isArray(events) ? events : [] });
+    }
+    return new Response("Not found", { status: 404 });
+  }
+}
 
 export class SwapJobStore {
   constructor(state) { this.state = state; }
