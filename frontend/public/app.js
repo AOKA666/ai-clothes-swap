@@ -50,6 +50,42 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
   };
 
   var form = document.getElementById("swap-form");
+  var example = (function () {
+    var root = document.getElementById("editable-example");
+    if (!root) return null;
+    var person = document.getElementById("example-person");
+    var outfit = document.getElementById("example-outfit");
+    var link = root.querySelector("[data-example-link]");
+    if (!person || !outfit || !link) return null;
+
+    function value(input) { return input.value.trim(); }
+
+    function update() {
+      var context = {
+        person: value(person),
+        outfit: value(outfit)
+      };
+      var params = new URLSearchParams();
+      if (context.person) params.set("person", context.person);
+      if (context.outfit) params.set("outfit", context.outfit);
+      link.href = "/?person=" + encodeURIComponent(context.person) + "&outfit=" + encodeURIComponent(context.outfit);
+      link.setAttribute("aria-label", "Open the AI clothes swap tool with this example" + (context.person && context.outfit ? " context" : ""));
+      var output = root.querySelector("[data-example-summary]");
+      if (output) {
+        output.textContent = "Example: " + (context.person || "your photo") + " + " + (context.outfit || "your outfit image");
+      }
+      track("example_edited", context);
+    }
+
+    person.addEventListener("input", update);
+    outfit.addEventListener("input", update);
+    link.addEventListener("click", function () {
+      update();
+    });
+    update();
+    return { update: update };
+  })();
+
   if (!form) return;
   var slots = form.querySelectorAll(".uploads .slot");
   var consentBox = form.querySelector(".consent");
@@ -509,4 +545,48 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 
   consent.checked = false; // required, never pre-checked
   render();
+
+  // Render plans only from the site's payment catalog. The catalog is the
+  // single source of truth; a failed request must never show a stale or
+  // fabricated price.
+  var pricingMount = document.getElementById("pricing-catalog");
+  if (pricingMount) {
+    var pricingEndpoint = pricingMount.getAttribute("data-pricing-endpoint") || "/api/pricing/catalog";
+    var pricingEsc = function (value) {
+      return String(value == null ? "" : value).replace(/[&<>\"]/g, function (char) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[char];
+      });
+    };
+    var renderPricing = function (catalog) {
+      var plans = Array.isArray(catalog && catalog.plans) ? catalog.plans : [];
+      pricingMount.innerHTML = "";
+      if (!plans.length) {
+        pricingMount.innerHTML = "<p>No paid plans are currently available.</p>";
+        return;
+      }
+      var cards = plans.map(function (plan) {
+        var price = plan && plan.price != null ? "<p class=\"price\"><strong>" + pricingEsc(plan.price) + "</strong></p>" : "";
+        var features = Array.isArray(plan && plan.features) ? plan.features : [];
+        var items = features.map(function (feature) { return "<li>" + pricingEsc(feature) + "</li>"; }).join("");
+        return "<article class=\"plan-card\"><h3>" + pricingEsc(plan.name || plan.id) + "</h3>" + price + (items ? "<ul>" + items + "</ul>" : "") + "</article>";
+      }).join("");
+      pricingMount.innerHTML = "<div class=\"pricing-grid\">" + cards + "</div>";
+    };
+    var loadPricing = function () {
+      pricingMount.setAttribute("aria-busy", "true");
+      fetch(pricingEndpoint, { headers: { accept: "application/json" } })
+        .then(function (response) {
+          if (!response.ok) throw new Error("pricing catalog unavailable");
+          return response.json();
+        })
+        .then(renderPricing)
+        .catch(function () {
+          pricingMount.innerHTML = "<p>Plans are temporarily unavailable. Please try again later.</p>";
+        })
+        .then(function () {
+          pricingMount.setAttribute("aria-busy", "false");
+        });
+    };
+    loadPricing();
+  }
 })();
