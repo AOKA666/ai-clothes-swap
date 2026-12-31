@@ -9,7 +9,8 @@
 
   var ALLOWED = ["image/jpeg", "image/png", "image/webp"];
   // Client wait limit before showing the frozen timeout message. Engineering value, not a contract value.
-  var CLIENT_TIMEOUT_MS = 120000;
+  // Keep this at least as long as the backend provider timeout so a slow generation is not aborted early.
+  var CLIENT_TIMEOUT_MS = 300000;
   var POLL_INTERVAL_MS = 1500;
 
   // Frozen state copy (copy/cta-copy.md §3). Do not edit.
@@ -108,6 +109,8 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
     slotError: { person: null, outfit: null }, // unsupported_format | file_too_large
     checking: null, // "person" | "outfit"
     phase: "idle", // idle | generating | success | generation_failed | generation_timeout | service_unavailable | content_rejected | quota_reached | result_expired
+    jobId: null,
+    pollDeadline: null,
     resultUrl: null,
     resultBlob: null,
     downloadFailed: false,
@@ -207,6 +210,10 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
       html += frameOriginal() + noResult("is-error", ICON.xcircle);
       tail += banner("err", COPY[phase], true);
       form.classList.add("has-notice");
+    } else if (phase === "generating" && state.jobId && state.pollDeadline && Date.now() >= state.pollDeadline) {
+      html += frameOriginal() + '<div class="frame is-busy"><p class="frame-label"><span>Result</span></p><div class="frame-box corners"><span class="frame-msg"><span class="spinner"></span><span>' + esc(COPY.generating) + '</span></span></div></div>';
+      tail += '<div class="banner notice" role="status" id="out-banner">' + ICON.clock + '<div><p>' + esc(COPY.generation_timeout) + '</p><button type="button" class="btn btn-secondary" data-continue>Continue checking</button></div></div>';
+      form.classList.add("has-notice");
     } else if (phase === "service_unavailable" || phase === "content_rejected" || phase === "quota_reached" || phase === "result_expired") {
       html += frameOriginal() + noResult("is-notice", ICON.clock);
       tail += banner("notice", COPY[phase], false);
@@ -269,6 +276,11 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
     state.downloadFailed = false;
   }
 
+  function clearJob() {
+    state.jobId = null;
+    state.pollDeadline = null;
+  }
+
   function sniff(file) {
     return file.slice(0, 12).arrayBuffer().then(function (buf) {
       var b = new Uint8Array(buf);
@@ -320,6 +332,7 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
     if (!t) return;
     if (t.hasAttribute("data-pick")) { pick(t.getAttribute("data-pick")); return; }
     if (t.hasAttribute("data-retry")) { submit(); return; }
+    if (t.hasAttribute("data-continue")) { continuePolling(); return; }
     if (t.hasAttribute("data-another")) { tryAnother(); return; }
     if (t.hasAttribute("data-download")) { download(); return; }
   });
@@ -404,7 +417,14 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
   }
 
   function poll(jobId, deadline) {
-    if (Date.now() > deadline) { state.phase = "generation_timeout"; render(); bringNoticeIntoView(); return; }
+    state.jobId = jobId;
+    state.pollDeadline = deadline;
+    if (Date.now() >= deadline) {
+      state.phase = "generating";
+      render();
+      bringNoticeIntoView();
+      return;
+    }
     fetch("/api/swap/" + encodeURIComponent(jobId), { headers: { accept: "application/json" } })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
       .then(function (res) {
@@ -414,6 +434,14 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
         handleFailure(b);
       })
       .catch(function () { handleFailure({ error_code: "generation_failed" }); });
+  }
+
+  function continuePolling() {
+    if (!state.jobId) return;
+    state.phase = "generating";
+    state.pollDeadline = Date.now() + CLIENT_TIMEOUT_MS;
+    render();
+    poll(state.jobId, state.pollDeadline);
   }
 
   function succeed(b) {
@@ -444,6 +472,7 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
     if (!state.person || !state.outfit || !consent.checked || state.phase === "generating") { render(); return; }
     track("swap_click");
     state.phase = "generating";
+    clearJob();
     clearResult();
     render();
     var fd = new FormData();
@@ -466,7 +495,10 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
       .catch(function (err) {
         clearTimeout(timer);
         if (err && err.name === "AbortError") {
-          state.phase = "generation_timeout"; clearResult(); render(); bringNoticeIntoView();
+          state.phase = "generating";
+          state.pollDeadline = Date.now() + CLIENT_TIMEOUT_MS;
+          render();
+          bringNoticeIntoView();
           track("swap_error", { error_code: "generation_timeout" });
           return;
         }
