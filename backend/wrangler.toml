@@ -10,6 +10,14 @@ directory = "../frontend/public"
 binding = "ASSETS"
 run_worker_first = true
 
+[[durable_objects.bindings]]
+name = "SWAP_JOB_STORE"
+class_name = "SwapJobStore"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["SwapJobStore"]
+
 [vars]
 PAYMENTS_ENABLED = "false"
 # Non-secret local provider settings. The API key is never written here.
