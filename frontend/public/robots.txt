@@ -1,6 +1,6 @@
-# Domain not confirmed yet. Sitemap is listed as a relative path until the domain is set.
+# Domain clothesswap.online confirmed.
 User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: /sitemap.xml
+Sitemap: https://clothesswap.online/sitemap.xml
