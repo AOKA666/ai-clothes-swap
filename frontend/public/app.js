@@ -78,6 +78,31 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
     generationConfigured: null
   };
 
+  // Public analytics IDs remain available when the settings service is unavailable.
+  var analyticsTags = {"ga4":"G-WM7JRPF0FR"};
+
+  function loadGa4(measurementId) {
+    if (!measurementId || window.__acsGa4Loaded) return;
+    if (document.querySelector('script[data-acs-vendor="ga4"]')) {
+      window.__acsGa4Loaded = true;
+      return;
+    }
+    if (!window.dataLayer) window.dataLayer = [];
+    if (typeof window.gtag !== "function") {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId);
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+    script.setAttribute("data-acs-vendor", "ga4");
+    document.head.appendChild(script);
+    window.__acsGa4Loaded = true;
+  }
+
+  if (location.hostname === "clothesswap.online" && !window.__acsGa4Loaded) loadGa4(analyticsTags.ga4);
+
   // Local analytics fallback: events stay in the browser (no analytics provider selected; see Privacy draft §2/§5).
   function track(name, detail) {
     try {
