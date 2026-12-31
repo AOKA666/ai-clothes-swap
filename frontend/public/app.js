@@ -117,14 +117,101 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
     generationConfigured: null
   };
 
-  // Local analytics fallback: events stay in the browser (no analytics provider selected; see Privacy draft §2/§5).
+  // Analytics events are always retained locally. Once the visitor consents,
+  // they are also sent to GA4 and the first-party site event endpoint.
+  var analyticsConsent = false;
+  var analyticsSessionId = null;
+
+  function analyticsSession() {
+    if (analyticsSessionId) return analyticsSessionId;
+    try {
+      var bytes = new Uint8Array(8);
+      if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      analyticsSessionId = Array.prototype.map.call(bytes, function (value) {
+        return value.toString(16).padStart(2, "0");
+      }).join("");
+    } catch (e) {
+      analyticsSessionId = null;
+    }
+    return analyticsSessionId;
+  }
+
+  function analyticsDetail(detail) {
+    if (!detail || typeof detail !== "object") return {};
+    var safe = {};
+    Object.keys(detail).forEach(function (key) {
+      if (!/^[a-z][a-z0-9_]{0,39}$/.test(key)) return;
+      var value = detail[key];
+      if (typeof value === "string") {
+        if (value.length <= 80) safe[key] = value;
+      } else if (typeof value === "number" && isFinite(value)) {
+        safe[key] = value;
+      } else if (typeof value === "boolean") {
+        safe[key] = value;
+      }
+    });
+    return safe;
+  }
+
   function track(name, detail) {
+    var event = { name: name, at: new Date().toISOString(), props: analyticsDetail(detail) };
     try {
       window.__acsEvents = window.__acsEvents || [];
       window.__acsEvents.push({ event: name, detail: detail || null, t: Date.now() });
       window.dispatchEvent(new CustomEvent("acs:" + name, { detail: detail || null }));
     } catch (e) { /* ignore */ }
+
+    if (!analyticsConsent) return;
+
+    var safeProps = event.props;
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name, safeProps);
+      }
+    } catch (e) { /* analytics must not affect the tool */ }
+    try {
+      if (typeof window.plausible === "function") {
+        window.plausible(name, { props: safeProps });
+      }
+    } catch (e) { /* analytics must not affect the tool */ }
+    try {
+      if (typeof window.clarity === "function") {
+        window.clarity("event", name);
+      }
+    } catch (e) { /* analytics must not affect the tool */ }
+
+    try {
+      var payload = {
+        name: name,
+        path: window.location.pathname,
+        props: safeProps,
+        sid: analyticsSession()
+      };
+      var body = JSON.stringify(payload);
+      if (navigator.sendBeacon) {
+        var sent = navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
+        if (sent) return;
+      }
+      fetch("/api/_site/events", {
+        method: "POST",
+        body: body,
+        keepalive: true,
+        headers: { "content-type": "application/json" }
+      }).catch(function () { /* analytics must not affect the tool */ });
+    } catch (e) { /* analytics must not affect the tool */ }
   }
+
+  function updateAnalyticsConsent() {
+    var detail = event && event.detail === true;
+    analyticsConsent = detail;
+    if (!detail) analyticsSessionId = null;
+  }
+
+  window.addEventListener("shipsite:analytics-consent", updateAnalyticsConsent);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
