@@ -14,6 +14,8 @@ const screens = path.join(root, "design", "screens");
 const publicDir = path.join(fe, "public");
 const out = path.join(fe, "dist");
 
+fs.mkdirSync(out, { recursive: true });
+
 const read = (p) => fs.readFileSync(p, "utf8");
 
 function routeLinks(html, { home = false } = {}) {
