@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Build the production frontend from the approved static source in frontend/public.
-// Copy public files byte-for-byte so routes, SEO metadata, copy, scripts, styles,
-// assets, robots.txt, and sitemap.xml remain deterministic and network-independent.
+// Copy every public file byte-for-byte, preserving relative paths and nested
+// assets, so routes, SEO metadata, copy, scripts, styles, fonts, robots.txt,
+// and sitemap.xml remain deterministic and network-independent.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
