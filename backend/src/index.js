@@ -11,8 +11,8 @@ const SITE_EVENT_STORE = "SITE_EVENT_STORE";
 const SITE_EVENTS_MAX = 500;
 const SITE_EVENT_MAX_BODY_BYTES = 16 * 1024;
 const SITE_EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
-const SITE_EVENT_PATH_RE = /^\/[A-Za-z0-9\-._~!const SITE_EVENT_PATH_RE = /^\/[A-Za-z0-9\-._~!const JOB_STORE = "SWAP_JOB_STORE";
-'()*+,;=:@%/?#\[\]]*$/;'()*+,;=:@%/?#\[\]]*$/;
+const SITE_EVENT_PATH_RE = /^\/[A-Za-z0-9\-._~!const SITE_EVENT_PATH_RE = /^\/[A-Za-z0-9\-._~!const SITE_EVENT_PATH_RE = /^\/[A-Za-z0-9\-._~!const JOB_STORE = "SWAP_JOB_STORE";
+'()*+,;=:@%/?#\[\]]*$/;'()*+,;=:@%/?#\[\]]*$/;'()*+,;=:@%/?#\[\]]*$/;
 const SITE_EVENT_SID_RE = /^[a-f0-9]{16}$/;
 const SITE_EVENT_FORBIDDEN_NAMES = new Set([
   "checkout_started", "checkout_completed", "purchase", "refund",
