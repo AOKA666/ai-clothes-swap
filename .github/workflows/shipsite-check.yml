@@ -48,8 +48,8 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: |
-            frontend/package-lock.json
-            backend/package-lock.json
+            repo/frontend/package-lock.json
+            repo/backend/package-lock.json
       - name: Install frontend dependencies
         run: npm ci --prefix frontend
       - name: Build frontend
@@ -110,8 +110,8 @@ jobs:
             shipsite-ruler-${{ github.repository }}-
       - name: Run the ShipSite build check
         env:
-          SHIPSITE_CHECK_ID: ${{ inputs.check_id }}
-          SHIPSITE_VERSION_ID: ${{ inputs.version_id }}
+          SHIPSITE_CHECK_ID: ${{ inputs.check_id || github.run_id }}
+          SHIPSITE_VERSION_ID: ${{ inputs.version_id || github.sha }}
           RULER_CACHE_FILE: ${{ github.workspace }}/.shipsite-ruler/ruler-routes.json
           RULER_CACHE_REUSE: "1"
         run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.119.tgz shipsite-link --ci-check
