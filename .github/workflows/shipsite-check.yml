@@ -113,6 +113,7 @@ jobs:
         env:
           SHIPSITE_CHECK_ID: ${{ inputs.check_id || github.run_id }}
           SHIPSITE_VERSION_ID: ${{ inputs.version_id || github.sha }}
+          SHIPSITE_AGENT_ACCESS_TOKEN: ${{ secrets.SHIPSITE_AGENT_ACCESS_TOKEN }}
           RULER_CACHE_FILE: ${{ github.workspace }}/.shipsite-ruler/ruler-routes.json
           RULER_CACHE_REUSE: "1"
         run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.119.tgz shipsite-link --ci-check
