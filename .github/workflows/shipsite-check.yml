@@ -116,7 +116,7 @@ jobs:
           SHIPSITE_AGENT_ACCESS_TOKEN: ${{ secrets.SHIPSITE_AGENT_ACCESS_TOKEN }}
           RULER_CACHE_FILE: ${{ github.workspace }}/.shipsite-ruler/ruler-routes.json
           RULER_CACHE_REUSE: "1"
-        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.119.tgz shipsite-link --ci-check
+        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.119.tgz shipsite-link --ci-check --ci-check-source=checkout
       - name: Keep the quality ruler's page measurements
         if: ${{ always() && hashFiles('.shipsite-ruler/ruler-routes.json') != '' }}
         continue-on-error: true
