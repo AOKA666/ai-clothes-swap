@@ -102,6 +102,8 @@ ok(pages.home.includes('<p><a href="/">换装</a></p>'), "home: clothes-swap int
 ok(pages.privacy.includes("<title>Privacy Policy | AI Clothes Swap</title>"), "privacy: frozen title");
 ok(pages.terms.includes("<title>Terms of Service | AI Clothes Swap</title>"), "terms: frozen title");
 
+const app = read(path.join(pub, "app.js")).replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+
 const cta = read(path.join(root, "copy", "cta-copy.md"));
 const statusStrings = [...cta.matchAll(/^\| [^|]+ \| ([^|]+?) \|/gm)].map((m) => m[1].trim()).filter((s) => s && !/^[-—]/.test(s) && !s.startsWith("（"));
 for (const s of statusStrings) {
@@ -109,8 +111,6 @@ for (const s of statusStrings) {
   if (/[\u4e00-\u9fff]/.test(s)) continue;
   ok(app.includes(s) || homeText.includes(s), 'status copy present: "' + s.slice(0, 60) + '"');
 }
-
-const app = read(path.join(pub, "app.js")).replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
 ok(!/no analytics provider selected/i.test(app), "app: no stale analytics-provider comment");
 
 // 6. legal body equals compliance sources (text-level, line by line)
