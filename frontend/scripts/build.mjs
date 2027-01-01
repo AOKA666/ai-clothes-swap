@@ -11,7 +11,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const fe = path.resolve(here, "..");
 const root = path.resolve(fe, "..");
 const screens = path.join(root, "design", "screens");
-const out = path.join(fe, "public");
+const publicDir = path.join(fe, "public");
+const out = path.join(fe, "dist");
 
 const read = (p) => fs.readFileSync(p, "utf8");
 
