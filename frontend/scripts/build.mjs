@@ -64,12 +64,12 @@ home = addHead(home, { canonical: "/", ld: ldHome });
 home = home.replace('<div class="workbench">', '<form class="workbench" id="swap-form" novalidate>');
 const wbEnd = home.indexOf('<section class="section wrap" id="how-it-works"');
 const before = home.slice(0, wbEnd);
-const closeIdx = before.lastIndexOf("</div>\n</div>");
+const closeIdx = before.lastIndexOf("</div>");
 if (closeIdx < 0) throw new Error("workbench end not found");
 home = before.slice(0, closeIdx) +
   '<input type="file" id="person-file" name="person_image" accept="image/jpeg,image/png,image/webp" class="visually-hidden-input" tabindex="-1" aria-hidden="true">\n' +
   '<input type="file" id="outfit-file" name="outfit_image" accept="image/jpeg,image/png,image/webp" class="visually-hidden-input" tabindex="-1" aria-hidden="true">\n' +
-  "</form>\n</div>" + home.slice(closeIdx + "</div>\n</div>".length);
+  "</form>\n</div>" + home.slice(closeIdx + "</div>".length);
 home = home.replace("</body>", '<script src="/app.js" defer><\/script>\n</body>');
 fs.writeFileSync(path.join(out, "index.html"), home);
 
@@ -77,6 +77,14 @@ fs.writeFileSync(path.join(out, "index.html"), home);
 for (const [file, name, canonical, ld] of [["privacy.html", "privacy.html", "/privacy", ldPrivacy], ["terms.html", "terms.html", "/terms", ldTerms]]) {
   let s = routeLinks(read(path.join(screens, file)));
   s = addHead(s, { canonical, ld });
+  const source = read(path.join(screens, file));
+  const approvedPublic = path.join(publicDir, name);
+  if (fs.existsSync(approvedPublic)) {
+    const publicHtml = fs.readFileSync(approvedPublic, "utf8");
+    const publicBody = publicHtml.match(/<body>([\s\S]*)<\/body>/i);
+    const screenBody = source.match(/<body>([\s\S]*)<\/body>/i);
+    if (publicBody && screenBody) s = s.replace(screenBody[1], publicBody[1]);
+  }
   fs.writeFileSync(path.join(out, name), s);
 }
 
