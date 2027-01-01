@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 # No concurrency group: GitHub cancels a queued run another one replaces,
 # and a cancelled check never reports its verdict.
