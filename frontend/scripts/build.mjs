@@ -11,7 +11,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const fe = path.resolve(here, "..");
 const root = path.resolve(fe, "..");
 const screens = path.join(root, "design", "screens");
-const out = path.join(fe, "public");
+const source = path.join(fe, "public");
+const out = path.join(fe, "dist");
 
 const read = (p) => fs.readFileSync(p, "utf8");
 
@@ -53,57 +54,16 @@ function addHead(html, { canonical, ld }) {
   return s;
 }
 
-// ---- home ----
-let home = read(path.join(screens, "home-empty.html"));
-home = routeLinks(home, { home: true });
-home = addHead(home, { canonical: "/", ld: ldHome });
-// Wrap the tool in a form and add hidden native file inputs (progressive, keyboard accessible via the buttons).
-home = home.replace('<div class="workbench">', '<form class="workbench" id="swap-form" novalidate>');
-const wbEnd = home.indexOf('<section class="section wrap" id="how-it-works"');
-const before = home.slice(0, wbEnd);
-const closeIdx = before.lastIndexOf("</div>\n</div>");
-if (closeIdx < 0) throw new Error("workbench end not found");
-home = before.slice(0, closeIdx) +
-  '<input type="file" id="person-file" name="person_image" accept="image/jpeg,image/png,image/webp" class="visually-hidden-input" tabindex="-1" aria-hidden="true">\n' +
-  '<input type="file" id="outfit-file" name="outfit_image" accept="image/jpeg,image/png,image/webp" class="visually-hidden-input" tabindex="-1" aria-hidden="true">\n' +
-  "</form>\n</div>" + home.slice(closeIdx + "</div>\n</div>".length);
-home = home.replace("</body>", '<script src="/app.js" defer><\/script>\n</body>');
-fs.writeFileSync(path.join(out, "index.html"), home);
-
-// ---- legal ----
-for (const [file, name, canonical, ld] of [["privacy.html", "privacy.html", "/privacy", ldPrivacy], ["terms.html", "terms.html", "/terms", ldTerms]]) {
-  let s = routeLinks(read(path.join(screens, file)));
-  s = addHead(s, { canonical, ld });
-  fs.writeFileSync(path.join(out, name), s);
-}
-
-// ---- 404 (no JSON-LD, noindex) ----
-let nf = routeLinks(read(path.join(screens, "404.html")));
-nf = addHead(nf, { canonical: null, ld: null });
-fs.writeFileSync(path.join(out, "404.html"), nf);
-
-// ---- robots / sitemap (confirmed production domain) ----
-const siteOrigin = "https://clothesswap.online";
-const sitemapLastmod = "2026-12-29";
-fs.writeFileSync(path.join(out, "robots.txt"),
-  "# Domain clothesswap.online confirmed.\n" +
-  "User-agent: *\nAllow: /\nDisallow: /api/\n\n" +
-  "Sitemap: " + siteOrigin + "/sitemap.xml\n");
-fs.writeFileSync(path.join(out, "sitemap.xml"),
-  '<?xml version="1.0" encoding="UTF-8"?>\n' +
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  "  <url>\n" +
-  "    <loc>" + siteOrigin + "/</loc>\n" +
-  "    <lastmod>" + sitemapLastmod + "</lastmod>\n" +
-  "  </url>\n" +
-  "  <url>\n" +
-  "    <loc>" + siteOrigin + "/privacy</loc>\n" +
-  "    <lastmod>" + sitemapLastmod + "</lastmod>\n" +
-  "  </url>\n" +
-  "  <url>\n" +
-  "    <loc>" + siteOrigin + "/terms</loc>\n" +
-  "    <lastmod>" + sitemapLastmod + "</lastmod>\n" +
-  "  </url>\n" +
-  "</urlset>\n");
+// Copy the approved static source into the deployable output. Keeping public
+// as the source of truth preserves its frozen metadata, copy, routes, and assets.
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+fs.cpSync(source, out, {
+  recursive: true,
+  filter(sourcePath) {
+    const relative = path.relative(source, sourcePath);
+    return relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative);
+  }
+});
 
 console.log("built:", fs.readdirSync(out).join(", "));
