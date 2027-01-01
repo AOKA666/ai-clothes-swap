@@ -62,7 +62,8 @@ fs.cpSync(source, out, {
   recursive: true,
   filter(sourcePath) {
     const relative = path.relative(source, sourcePath);
-    return relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative);
+    if (relative === "") return true;
+    return !relative.startsWith("..") && !path.isAbsolute(relative);
   }
 });
 
