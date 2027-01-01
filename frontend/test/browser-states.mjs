@@ -19,6 +19,17 @@ const ok = (c, n, extra = "") => { if (c) { pass++; console.log("PASS", n); } el
 const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox"] });
 
 const analyticsRequests = [];
+const controlledAnalyticsRequest = (url) => {
+  const parsed = new URL(url);
+  return parsed.hostname === "googletagmanager.com" ||
+    parsed.hostname.endsWith(".googletagmanager.com") ||
+    parsed.hostname === "clarity.ms" ||
+    parsed.hostname.endsWith(".clarity.ms") ||
+    parsed.hostname === "plausible.shipsolo.io" ||
+    parsed.pathname === "/js/script.js" && parsed.hostname.includes("plausible") ||
+    parsed.pathname === "/api/_site/events";
+};
+const controlledAnalyticsRequests = [];
 
 async function newPage(vp) {
   const page = await browser.newPage();
@@ -57,11 +68,18 @@ for (const [vpName, vp] of Object.entries(viewports)) {
     if (url.includes("googletagmanager.com/gtag/js?id=G-WM7JRPF0FR") || url.includes("clarity.ms/tag/100fagnu18c") || url.includes("plausible.shipsolo.io/js/script.js")) {
       analyticsRequests.push(url);
     }
+    if (controlledAnalyticsRequest(url)) controlledAnalyticsRequests.push(url);
   });
   await page.goto(BASE + "/", { waitUntil: "networkidle0" });
   ok((await stateName(page)) === "empty", vpName + " empty state");
-  await page.evaluate(() => window.dispatchEvent(new CustomEvent("shipsite:analytics-consent", { detail: true })));
+  ok(controlledAnalyticsRequests.length === 0, vpName + " no controlled analytics requests before consent", controlledAnalyticsRequests.join(","));
+  ok(await page.$eval("#analytics-consent", (e) => !e.hidden), vpName + " analytics consent prompt visible before consent");
+  await page.click("#analytics-consent-allow");
   await page.waitForFunction(() => document.getElementById("ga4-script") && document.getElementById("clarity-script") && document.getElementById("plausible-script"), { timeout: 5000 });
+  ok(controlledAnalyticsRequests.some((url) => url.includes("googletagmanager.com/gtag/js?id=G-WM7JRPF0FR")), vpName + " GA4 request after consent");
+  ok(controlledAnalyticsRequests.some((url) => url.includes("clarity.ms/tag/100fagnu18c")), vpName + " Clarity request after consent");
+  ok(controlledAnalyticsRequests.some((url) => url.includes("plausible.shipsolo.io/js/script.js")), vpName + " Plausible request after consent");
+  ok(controlledAnalyticsRequests.filter((url) => url.includes("/api/_site/events")).length === 1, vpName + " one site page_view request after consent");
   const loadedSources = await page.evaluate(() => ["ga4-script", "clarity-script", "plausible-script"].map((id) => document.getElementById(id).src));
   ok(loadedSources.includes("https://www.googletagmanager.com/gtag/js?id=G-WM7JRPF0FR"), vpName + " GA4 script loaded after consent");
   ok(loadedSources.includes("https://www.clarity.ms/tag/100fagnu18c"), vpName + " Clarity script loaded after consent");
@@ -88,7 +106,6 @@ for (const [vpName, vp] of Object.entries(viewports)) {
   await page.screenshot({ path: path.join(shots, "home-both-selected-consent-unchecked-" + vpName + ".png") });
 
   await page.click("#consent");
-  await page.evaluate(() => window.dispatchEvent(new CustomEvent("shipsite:analytics-consent", { detail: true })));
   ok((await statusText(page)) === "Ready. Select Swap clothes.", vpName + " ready");
   ok(await page.$eval(".action .btn-primary", (e) => !e.disabled), vpName + " Swap enabled when ready");
   await page.screenshot({ path: path.join(shots, "home-ready-consent-checked-" + vpName + ".png") });
@@ -147,6 +164,46 @@ for (const [vpName, vp] of Object.entries(viewports)) {
     ok(rule, "mobile: design rule .workbench.has-result .output{order:-1} present");
   }
   ok(page.errors.length === 0, vpName + " no page/console errors", page.errors.join(" | "));
+  await page.close();
+}
+
+// Analytics consent states: unconsented, granted, declined, and withdrawn.
+{
+  const page = await newPage(viewports.desktop);
+  const requests = [];
+  page.on("request", (request) => {
+    if (controlledAnalyticsRequest(request.url())) requests.push(request.url());
+  });
+  await page.goto(BASE + "/", { waitUntil: "networkidle0" });
+  ok(requests.length === 0, "analytics: unconsented page makes no controlled requests");
+  ok(await page.$eval("#analytics-consent", (e) => !e.hidden), "analytics: consent prompt visible while undecided");
+
+  await page.click("#analytics-consent-allow");
+  await page.waitForFunction(() => document.getElementById("ga4-script") && document.getElementById("clarity-script") && document.getElementById("plausible-script"), { timeout: 5000 });
+  ok(requests.some((url) => url.includes("googletagmanager.com/gtag/js?id=G-WM7JRPF0FR")), "analytics: granted state loads GA4");
+  ok(requests.some((url) => url.includes("clarity.ms/tag/100fagnu18c")), "analytics: granted state loads Clarity");
+  ok(requests.some((url) => url.includes("plausible.shipsolo.io/js/script.js")), "analytics: granted state loads Plausible");
+  ok(requests.filter((url) => url.includes("/api/_site/events")).length === 1, "analytics: granted state sends one page_view");
+
+  const grantedCount = requests.length;
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("shipsite:analytics-consent", { detail: false })));
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  ok(requests.length === grantedCount, "analytics: withdrawal makes no new controlled requests");
+  ok(await page.$eval("#analytics-consent", (e) => e.hidden), "analytics: withdrawal hides consent prompt");
+  await page.close();
+}
+
+{
+  const page = await newPage(viewports.desktop);
+  const requests = [];
+  page.on("request", (request) => {
+    if (controlledAnalyticsRequest(request.url())) requests.push(request.url());
+  });
+  await page.goto(BASE + "/", { waitUntil: "networkidle0" });
+  await page.click("#analytics-consent-decline");
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  ok(requests.length === 0, "analytics: declined state makes no controlled requests");
+  ok(await page.$eval("#analytics-consent", (e) => e.hidden), "analytics: decline hides consent prompt");
   await page.close();
 }
 
