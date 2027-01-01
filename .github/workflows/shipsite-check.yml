@@ -7,6 +7,8 @@ run-name: ShipSite Check ${{ inputs.check_id }}
 # runs on this repository's Actions, never deploys and never writes here.
 
 on:
+  push:
+  pull_request:
   workflow_dispatch:
     inputs:
       check_id:
@@ -25,12 +27,42 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 # No concurrency group: GitHub cancels a queued run another one replaces,
 # and a cancelled check never reports its verdict.
 
 jobs:
+  repository-check:
+    name: Repository build check
+    runs-on: ${{ vars.SHIPSITE_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: repo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci --prefix frontend
+      - name: Build frontend
+        run: npm run build --prefix frontend
+      - name: Run frontend static checks
+        run: npm run check --prefix frontend
+      - name: Install backend dependencies
+        run: npm ci --prefix backend
+      - name: Run backend dry-run build
+        run: npm run build --prefix backend
+      - name: Run backend API tests
+        run: npm test --prefix backend
+
   check:
     name: Build check
     if: ${{ inputs.session == '' }}
@@ -221,7 +253,6 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
