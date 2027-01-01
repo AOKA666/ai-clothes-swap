@@ -82,15 +82,28 @@ let nf = routeLinks(read(path.join(screens, "404.html")));
 nf = addHead(nf, { canonical: null, ld: null });
 fs.writeFileSync(path.join(out, "404.html"), nf);
 
-// ---- robots / sitemap (relative; domain pending) ----
+// ---- robots / sitemap (confirmed production domain) ----
+const siteOrigin = "https://clothesswap.online";
+const sitemapLastmod = "2026-12-29";
 fs.writeFileSync(path.join(out, "robots.txt"),
-  "# Domain not confirmed yet. Sitemap is listed as a relative path until the domain is set.\n" +
-  "User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: /sitemap.xml\n");
+  "# Domain clothesswap.online confirmed.\n" +
+  "User-agent: *\nAllow: /\nDisallow: /api/\n\n" +
+  "Sitemap: " + siteOrigin + "/sitemap.xml\n");
 fs.writeFileSync(path.join(out, "sitemap.xml"),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
-  "<!-- Relative paths: domain pending. Replace with absolute URLs only after the domain is confirmed. -->\n" +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  "  <url><loc>/</loc></url>\n  <url><loc>/privacy</loc></url>\n  <url><loc>/terms</loc></url>\n" +
+  "  <url>\n" +
+  "    <loc>" + siteOrigin + "/</loc>\n" +
+  "    <lastmod>" + sitemapLastmod + "</lastmod>\n" +
+  "  </url>\n" +
+  "  <url>\n" +
+  "    <loc>" + siteOrigin + "/privacy</loc>\n" +
+  "    <lastmod>" + sitemapLastmod + "</lastmod>\n" +
+  "  </url>\n" +
+  "  <url>\n" +
+  "    <loc>" + siteOrigin + "/terms</loc>\n" +
+  "    <lastmod>" + sitemapLastmod + "</lastmod>\n" +
+  "  </url>\n" +
   "</urlset>\n");
 
 console.log("built:", fs.readdirSync(out).join(", "));

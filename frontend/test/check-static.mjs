@@ -147,8 +147,14 @@ ok(!/<img/i.test(Object.values(pages).join("")), "no <img> in static HTML");
 // 9. sitemap / robots
 const sm = read(path.join(pub, "sitemap.xml"));
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-ok(JSON.stringify(locs) === JSON.stringify(["/", "/privacy", "/terms"]), "sitemap lists only /, /privacy, /terms", locs.join(","));
-ok(fs.existsSync(path.join(pub, "robots.txt")), "robots.txt exists");
+ok(JSON.stringify(locs) === JSON.stringify([
+  "https://clothesswap.online/",
+  "https://clothesswap.online/privacy",
+  "https://clothesswap.online/terms"
+]), "sitemap lists absolute URLs for /, /privacy, /terms", locs.join(","));
+ok([...sm.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].length === 3, "sitemap preserves lastmod for all URLs");
+const robots = read(path.join(pub, "robots.txt"));
+ok(robots.includes("Sitemap: https://clothesswap.online/sitemap.xml") && !robots.includes("Domain not confirmed yet"), "robots.txt uses the confirmed absolute sitemap URL");
 
 // 10. design auxiliary labels kept
 for (const l of ["Appears after you upload", "Appears after generation", "Input · two images", "Output · before / after", "Section 01", "Skip to content"]) ok(pages.home.includes(l), "design label kept: " + l);
