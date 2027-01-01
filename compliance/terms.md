@@ -79,4 +79,4 @@ We may update these Terms. The "Last updated" date shows when they last changed.
 
 ## 13. Contact
 
-To contact the Site: a contact email (a hello@ address at the Site's own domain) will be published once a domain is confirmed. Until then, this preview on workers.dev does not publish a contact email.
+To contact the Site: a contact email (a hello@ address at the Site's own domain) will be published once the Site's contact details are confirmed. Until then, this preview on workers.dev does not publish a contact email.
