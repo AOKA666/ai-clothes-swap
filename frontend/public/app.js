@@ -118,9 +118,52 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
   };
 
   // Analytics events are always retained locally. Once the visitor consents,
-  // they are also sent to GA4 and the first-party site event endpoint.
+  // they are also sent to GA4, Microsoft Clarity, Plausible, and the first-party
+  // site event endpoint. All vendor and first-party reporting shares this gate.
   var analyticsConsent = false;
   var analyticsSessionId = null;
+  var analyticsScriptsLoaded = false;
+  var analyticsPageViewSent = false;
+  var ANALYTICS_CONSENT_KEY = "acs_analytics_consent";
+
+  function readAnalyticsConsent() {
+    try { return window.localStorage.getItem(ANALYTICS_CONSENT_KEY); } catch (e) { return null; }
+  }
+
+  function writeAnalyticsConsent(value) {
+    try { window.localStorage.setItem(ANALYTICS_CONSENT_KEY, value); } catch (e) { /* storage may be unavailable */ }
+  }
+
+  function loadAnalyticsScript(src, id) {
+    if (document.getElementById(id)) return;
+    var script = document.createElement("script");
+    script.id = id;
+    script.async = true;
+    script.src = src;
+    document.head.appendChild(script);
+  }
+
+  function initializeAnalytics() {
+    if (!analyticsConsent || analyticsScriptsLoaded) return;
+    analyticsScriptsLoaded = true;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", "G-WM7JRPF0FR");
+    loadAnalyticsScript("https://www.googletagmanager.com/gtag/js?id=G-WM7JRPF0FR", "ga4-script");
+
+    loadAnalyticsScript("https://www.clarity.ms/tag/100fagnu18c", "clarity-script");
+
+    window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+    loadAnalyticsScript("https://plausible.shipsolo.io/js/script.js", "plausible-script");
+  }
+
+  function reportPageView() {
+    if (!analyticsConsent || analyticsPageViewSent) return;
+    analyticsPageViewSent = true;
+    track("page_view", { entrance: true });
+  }
 
   function analyticsSession() {
     if (analyticsSessionId) return analyticsSessionId;
@@ -205,13 +248,26 @@ triangle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
     } catch (e) { /* analytics must not affect the tool */ }
   }
 
-  function updateAnalyticsConsent() {
-    var detail = event && event.detail === true;
+  function updateAnalyticsConsent(event) {
+    var detail = !!(event && event.detail === true);
     analyticsConsent = detail;
-    if (!detail) analyticsSessionId = null;
+    writeAnalyticsConsent(detail ? "granted" : "declined");
+    if (!detail) {
+      analyticsSessionId = null;
+      analyticsPageViewSent = false;
+      return;
+    }
+    initializeAnalytics();
+    reportPageView();
   }
 
   window.addEventListener("shipsite:analytics-consent", updateAnalyticsConsent);
+
+  if (readAnalyticsConsent() === "granted") {
+    analyticsConsent = true;
+    initializeAnalytics();
+    reportPageView();
+  }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 

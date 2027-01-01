@@ -160,6 +160,15 @@ h3{font-family:var(--f-display);font-weight:600;font-size:var(--fs-h3);margin:0 
 .site-footer nav{display:flex;gap:24px}
 .site-footer nav a{color:var(--c-ink);font-weight:500}
 .foot-note{margin:0;font-size:var(--fs-small);color:var(--c-ink-2)}
+.analytics-consent{border-top:1px solid var(--c-line);background:var(--c-surface);padding:14px 0}
+.analytics-consent[hidden]{display:none}
+.analytics-consent-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.analytics-consent-copy{display:flex;flex-direction:column;gap:2px}
+.analytics-consent-copy strong{font-family:var(--f-display);font-size:15px}
+.analytics-consent-copy p{margin:0;color:var(--c-ink-2);font-size:14px}
+.analytics-consent-actions{display:flex;gap:8px;flex:none}
+.analytics-consent-actions .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:900px){.analytics-consent-inner{align-items:stretch;flex-direction:column;gap:10px}.analytics-consent-actions{width:100%}.analytics-consent-actions .btn{flex:1}}
 
 /* ---------- legal ---------- */
 .legal{max-width:var(--w-read);margin:0 auto;padding:36px 32px 0}
